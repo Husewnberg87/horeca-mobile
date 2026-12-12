@@ -12,6 +12,12 @@ Inventory and sales app for cafés and restaurants (Expo + React Native). The ba
 The emulator reaches the backend at `http://10.0.2.2:8080`. To use another address, set `EXPO_PUBLIC_API_URL`
 (including `/api/v1`).
 
+On an Android 17 emulator, Expo Go cannot reach that address without the local network permission, and the app says
+"Cannot reach the server". Forward the port instead (again after each emulator restart):
+
+1. `adb reverse tcp:8080 tcp:8080`
+2. Put `EXPO_PUBLIC_API_URL=http://localhost:8080/api/v1` in `.env.local`, then restart with `npx expo start --clear`.
+
 ## Checks
 
 `npm run typecheck`, `npm run lint`, `npm test`

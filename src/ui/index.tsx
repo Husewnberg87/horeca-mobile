@@ -1,0 +1,150 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import type { ComponentProps, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  ActivityIndicator, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  type StyleProp, type TextInputProps, type TextStyle,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { fonts, type Colors } from '@/theme';
+import { useColors } from '@/theme/useColors';
+
+export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
+
+export function Icon({ name, size = 22, color }: { name: IconName; size?: number; color?: string }) {
+  const c = useColors();
+  return <MaterialCommunityIcons name={name} size={size} color={color ?? c.text} />;
+}
+
+type TxtProps = { children: ReactNode; variant?: keyof typeof variants; color?: keyof Colors; style?: StyleProp<TextStyle> };
+
+export function Txt({ children, variant = 'body', color = 'text', style }: TxtProps) {
+  const c = useColors();
+  return <Text style={[variants[variant], { color: c[color] }, style]}>{children}</Text>;
+}
+
+const variants = StyleSheet.create({
+  figure: { fontFamily: fonts.heading, fontSize: 30 },
+  title: { fontFamily: fonts.heading, fontSize: 22 },
+  heading: { fontFamily: fonts.heading, fontSize: 18 },
+  body: { fontFamily: fonts.regular, fontSize: 15 },
+  strong: { fontFamily: fonts.bold, fontSize: 15 },
+  label: { fontFamily: fonts.bold, fontSize: 13 },
+  small: { fontFamily: fonts.regular, fontSize: 13 },
+});
+
+type ButtonProps = { title: string; onPress: () => void; kind?: 'primary' | 'secondary'; icon?: IconName; busy?: boolean };
+
+export function Button({ title, onPress, kind = 'primary', icon, busy = false }: ButtonProps) {
+  const c = useColors();
+  const primary = kind === 'primary';
+  const fg = primary ? c.onPrimary : c.text;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityState={{ disabled: busy, busy }}
+      disabled={busy}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.button,
+        { backgroundColor: primary ? c.primary : c.card, borderColor: primary ? c.primary : c.border, opacity: pressed ? 0.8 : 1 },
+      ]}>
+      {busy ? (
+        <ActivityIndicator color={fg} />
+      ) : (
+        <>
+          {icon && <Icon name={icon} size={20} color={fg} />}
+          <Text style={{ fontFamily: fonts.bold, fontSize: 15, color: fg }}>{title}</Text>
+        </>
+      )}
+    </Pressable>
+  );
+}
+
+/** A quiet action shown as text: "Already have an account? Log in". */
+export function TextLink({ text, action, icon, onPress }: { text?: string; action: string; icon?: IconName; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={text ? `${text} ${action}` : action}
+      onPress={onPress}
+      style={styles.link}>
+      {icon && <Icon name={icon} size={18} color={c.muted} />}
+      {text && <Txt color="muted">{text}</Txt>}
+      <Txt variant="strong" color={text ? 'primary' : 'muted'}>{action}</Txt>
+    </Pressable>
+  );
+}
+
+export function Field({ label, error, hint, right, ...input }: TextInputProps & { label: string; error?: string; hint?: string; right?: ReactNode }) {
+  const c = useColors();
+  return (
+    <View style={{ gap: 6 }}>
+      <Txt variant="label">{label}</Txt>
+      <View style={[styles.field, { backgroundColor: c.bg, borderColor: error ? c.outText : c.border }]}>
+        <TextInput
+          accessibilityLabel={label}
+          placeholderTextColor={c.muted}
+          style={{ flex: 1, fontFamily: fonts.regular, fontSize: 15, color: c.text, paddingVertical: 12, ...(input.multiline && { minHeight: 104, textAlignVertical: 'top' }) }}
+          {...input}
+        />
+        {right}
+      </View>
+      {error ? <Txt variant="small" color="outText">{error}</Txt> : hint ? <Txt variant="small" color="muted">{hint}</Txt> : null}
+    </View>
+  );
+}
+
+export function Card({ children, onPress }: { children: ReactNode; onPress?: () => void }) {
+  const c = useColors();
+  const look = [styles.card, { backgroundColor: c.card, borderColor: c.border }];
+  if (!onPress) return <View style={look}>{children}</View>;
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [look, pressed && { opacity: 0.8 }]}>
+      {children}
+    </Pressable>
+  );
+}
+
+export function Screen({ children, header, footer }: { children: ReactNode; header?: ReactNode; footer?: ReactNode }) {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  return (
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+      {header}
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }}>
+        {children}
+      </ScrollView>
+      {footer && <View style={{ padding: 16, gap: 8 }}>{footer}</View>}
+    </KeyboardAvoidingView>
+  );
+}
+
+export function Header({ title, fallback }: { title: string; fallback: '/welcome' | '/businesses' }) {
+  const c = useColors();
+  const { t } = useTranslation();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 8 }}>
+      {/* Always shown: canGoBack() is not reliable while the screen is first rendering. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('common.back')}
+        onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))}
+        style={[styles.iconButton, { backgroundColor: c.card, borderColor: c.border }]}>
+        <Icon name="arrow-left" />
+      </Pressable>
+      <Txt variant="title">{title}</Txt>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: { minHeight: 52, borderRadius: 26, borderWidth: 1, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  field: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, gap: 8 },
+  card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 14 },
+  link: { minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  iconButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+});
