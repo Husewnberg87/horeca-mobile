@@ -1,12 +1,18 @@
-import type { Unit } from '@/api/types';
+const UNITS = {
+  g: { kind: 'mass', factor: 1 },
+  kg: { kind: 'mass', factor: 1000 },
+  ml: { kind: 'volume', factor: 1 },
+  L: { kind: 'volume', factor: 1000 },
+  pcs: { kind: 'count', factor: 1 },
+} as const;
 
-const DIMENSION: Record<Unit, 'mass' | 'volume' | 'count'> = { g: 'mass', kg: 'mass', ml: 'volume', L: 'volume', pcs: 'count' };
-const FACTOR: Record<Unit, number> = { g: 1, kg: 1000, ml: 1, L: 1000, pcs: 1 };
+export type Unit = keyof typeof UNITS;
 
-export const compatibleUnits = (unit: Unit): Unit[] => (Object.keys(DIMENSION) as Unit[]).filter((u) => DIMENSION[u] === DIMENSION[unit]);
+export const compatibleUnits = (unit: Unit): Unit[] =>
+  (Object.keys(UNITS) as Unit[]).filter((other) => UNITS[other].kind === UNITS[unit].kind);
 
 /** For previews only; the backend does the exact conversion. */
 export function convert(quantity: number, from: Unit, to: Unit): number {
-  if (DIMENSION[from] !== DIMENSION[to]) throw new Error(`Incompatible units: ${from} and ${to}`);
-  return Math.round(((quantity * FACTOR[from]) / FACTOR[to]) * 10000) / 10000;
+  if (UNITS[from].kind !== UNITS[to].kind) throw new Error(`Incompatible units: ${from} and ${to}`);
+  return Math.round(((quantity * UNITS[from].factor) / UNITS[to].factor) * 10000) / 10000;
 }

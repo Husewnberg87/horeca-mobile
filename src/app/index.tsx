@@ -1,8 +1,10 @@
-import { Redirect } from 'expo-router';
-import { useSession } from '@/store/session';
+import { Text, View } from 'react-native';
 
+// Placeholder so the app still starts. The real screens are written test-first.
 export default function Index() {
-  const { token, business, expired } = useSession();
-  if (!token) return <Redirect href={expired ? '/login' : '/welcome'} />;
-  return <Redirect href={business ? '/home' : '/businesses'} />;
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <Text>HoReCa</Text>
+    </View>
+  );
 }

@@ -1,32 +1,26 @@
-import type { Unit } from '@/api/types';
+import type { Unit } from './units';
 
 // Written by hand: Hermes does not ship full Azerbaijani locale data.
-export function formatNumber(value: number, language: string, decimals?: number): string {
-  const fixed = decimals === undefined ? String(Math.round(value * 10000) / 10000) : value.toFixed(decimals);
-  const [int, frac] = fixed.replace('-', '').split('.');
+function separate(digits: string, language: string): string {
   const az = language === 'az';
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, az ? ' ' : ',');
-  return (value < 0 ? '-' : '') + grouped + (frac ? (az ? ',' : '.') + frac : '');
+  const [whole, fraction] = digits.split('.');
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, az ? ' ' : ',');
+  return fraction ? `${grouped}${az ? ',' : '.'}${fraction}` : grouped;
 }
 
-export const formatMoney = (value: number, language: string) => `${formatNumber(value, language, 2)} ₼`;
-export const formatQuantity = (value: number, unit: Unit, language: string) => `${formatNumber(value, language)} ${unit}`;
+export const formatMoney = (value: number, language: string) => `${separate(value.toFixed(2), language)} ₼`;
+
+export const formatQuantity = (value: number, unit: Unit, language: string) =>
+  `${separate(String(Math.round(value * 10000) / 10000), language)} ${unit}`;
 
 const pad = (n: number) => String(n).padStart(2, '0');
-export const formatTime = (iso: string) => {
-  const d = new Date(iso);
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
+const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
 
-/** "today", "yesterday" or dd.mm.yyyy in the phone's time zone. */
+/** 'today', 'yesterday' or dd.mm.yyyy in the phone's time zone. The first two are translation keys. */
 export function dayKey(iso: string, now = new Date()): string {
-  const d = new Date(iso);
-  const start = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const days = Math.round((start(now) - start(d)) / 86400000);
+  const date = new Date(iso);
+  const days = Math.round((startOfDay(now) - startOfDay(date)) / 86_400_000);
   if (days === 0) return 'today';
   if (days === 1) return 'yesterday';
-  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+  return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
 }
-
-/** Reports use UTC calendar days. */
-export const utcDay = (date = new Date()) => date.toISOString().slice(0, 10);

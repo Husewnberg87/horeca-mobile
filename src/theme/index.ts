@@ -1,6 +1,3 @@
-import { useColorScheme } from 'react-native';
-import { usePrefs } from '@/store/prefs';
-
 const light = {
   bg: '#FBF6EF', card: '#FFFFFF', border: '#EADFD1', soft: '#F5EFE6', text: '#2B1B12', muted: '#6F5B4C',
   primary: '#8A4B24', onPrimary: '#FFFFFF', accent: '#D98E4A', scrim: 'rgba(43,27,18,0.4)',
@@ -15,13 +12,7 @@ const dark: Colors = {
   inBg: '#1F3320', inText: '#9CD18F', lowBg: '#3D2C0D', lowText: '#F2C162', outBg: '#41201B', outText: '#FF9C8F',
 };
 
-export function useIsDark() {
-  const system = useColorScheme();
-  const choice = usePrefs((s) => s.theme);
-  return choice === 'system' ? system === 'dark' : choice === 'dark';
-}
-
-export const useColors = () => (useIsDark() ? dark : light);
+export const palettes = { light, dark };
 
 export const fonts = {
   heading: 'Fraunces_600SemiBold',
