@@ -16,6 +16,8 @@ The emulator reaches the backend at `http://10.0.2.2:8080`. To use another addre
 
 `npm run typecheck`, `npm run lint`, `npm test`
 
+`npm run test:backend` talks to the real backend (start it first). It leaves test accounts and data in your local database.
+
 ## Layout
 
 | Path | Contents |
