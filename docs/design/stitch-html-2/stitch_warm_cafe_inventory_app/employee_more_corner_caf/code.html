@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee More — Corner Café | HoReCa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8A4B24',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#703711',
+        'accent': '#D98E4A',
+        'on-accent': '#2B1B12',
+        'surface': '#FBF6EF',
+        'on-surface': '#2B1B12',
+        'on-surface-variant': '#6F5B4C',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F5EFE6',
+        'outline': '#EADFD1',
+        'status-in-stock': '#E5F0E1',
+        'on-status-in-stock': '#2F6B2A',
+        'status-low': '#FCEBCB',
+        'on-status-low': '#8A5300',
+        'status-out': '#F9DEDA',
+        'on-status-out': '#A8261B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'card': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header (Shell Parity) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md relative z-20">
+      <button type="button" aria-label="Corner Café, switch location" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline hover:bg-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <span class="w-7 h-7 rounded-full bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">Corner Café</span>
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">keyboard_arrow_down</span>
+      </button>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alerts, 2 unread" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-accent text-on-accent border border-surface">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-[96px] flex flex-col gap-gutter-lg">
+
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">More</h1>
+
+      <!-- Operations Group -->
+      <section aria-label="Operations" class="bg-surface-container border border-outline rounded-card divide-y divide-outline overflow-hidden">
+        <a href="#reports" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Reports</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#sales-history" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sales history</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#suppliers" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Suppliers</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#products" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Products</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Account Group (Profile & Switch business only) -->
+      <section aria-label="Account" class="bg-surface-container border border-outline rounded-card divide-y divide-outline overflow-hidden">
+        <a href="#profile" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Profile</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#switch-business" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-md bg-surface-container-low text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Switch business</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Navigation (Shell Parity, More Active) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto bg-surface-container border-t border-outline">
+      <nav role="tablist" aria-label="Primary navigation" class="grid grid-cols-5 items-center px-gutter-xs py-gutter-sm">
+        <button role="tab" id="tab-home" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </button>
+        <button role="tab" id="tab-sell" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Sell</span>
+        </button>
+        <button role="tab" id="tab-stock" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Stock</span>
+        </button>
+        <button role="tab" id="tab-menu" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">restaurant_menu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Menu</span>
+        </button>
+        <button role="tab" id="tab-more" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-primary rounded-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">more_horiz</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+
+</body></html>

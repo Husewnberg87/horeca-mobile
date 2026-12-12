@@ -1,0 +1,28 @@
+# HoReCa mobile
+
+Inventory and sales app for cafés and restaurants (Expo + React Native). The backend is the separate
+`smart-inventory-management-system` repository, cloned next to this one as `../horeca-backend`.
+
+## Run it on the Android emulator
+
+1. Start Docker Desktop, then in `../horeca-backend`: `docker compose up --build -d`
+2. Start an emulator from Android Studio (Device Manager).
+3. In this folder: `npm install`, then `node scripts/seed.mjs` (first time only), then `npm run android`.
+
+The emulator reaches the backend at `http://10.0.2.2:8080`. To use another address, set `EXPO_PUBLIC_API_URL`
+(including `/api/v1`).
+
+## Checks
+
+`npm run typecheck`, `npm run lint`, `npm test`
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/app` | Screens (Expo Router) |
+| `src/features` | Data hooks and shared feature parts |
+| `src/ui`, `src/theme` | Components and light / dark colours |
+| `src/api`, `src/store`, `src/lib` | API client, app state, units / money / permissions |
+| `src/i18n` | English and Azerbaijani text |
+| `docs` | App plan and design references |

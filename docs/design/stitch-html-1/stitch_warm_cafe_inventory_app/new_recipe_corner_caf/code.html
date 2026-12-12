@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Recipe — Corner Café | HoReCa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8A4B24',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#703711',
+        'accent': '#D98E4A',
+        'on-accent': '#2B1B12',
+        'surface': '#FBF6EF',
+        'on-surface': '#2B1B12',
+        'on-surface-variant': '#6F5B4C',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F5EFE6',
+        'outline': '#EADFD1',
+        'status-in-stock': '#E5F0E1',
+        'on-status-in-stock': '#2F6B2A',
+        'status-low': '#FCEBCB',
+        'on-status-low': '#8A5300',
+        'status-out': '#F9DEDA',
+        'on-status-out': '#A8261B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'card': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header (No bottom tabs) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-md">
+      <button type="button" aria-label="Back to Menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline text-on-surface hover:bg-surface-container-low transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">New recipe</h1>
+    </header>
+
+    <!-- Form Content -->
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Basic Details Card -->
+      <section aria-label="Recipe details" class="bg-surface-container border border-outline rounded-card p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-recipe-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Name</label>
+          <input id="new-recipe-name" type="text" placeholder="e.g. Caramel macchiato" aria-invalid="true" aria-describedby="name-error" class="w-full h-11 px-gutter-md rounded-md bg-surface border border-on-status-out font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-on-status-out">
+          <div id="name-error" role="alert" class="flex items-center gap-gutter-xs text-on-status-out">
+            <span class="material-symbols-outlined text-[16px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Name is required</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-recipe-price" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Price</label>
+          <input id="new-recipe-price" type="text" inputmode="decimal" placeholder="0.00" class="w-full h-11 px-gutter-md rounded-md bg-surface border border-outline font-body text-body-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-recipe-description" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Description</label>
+          <textarea id="new-recipe-description" rows="3" placeholder="Short description for staff..." class="w-full p-gutter-md rounded-md bg-surface border border-outline font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"></textarea>
+        </div>
+      </section>
+
+      <!-- Empty Ingredients Section with Validation Error -->
+      <section aria-label="Ingredients" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ingredients</h2>
+
+        <div class="bg-surface-container border border-on-status-out rounded-card p-gutter-lg flex flex-col items-center justify-center gap-gutter-xs text-center">
+          <span class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grocery</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No ingredients yet</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Link stock items used in each serving.</span>
+        </div>
+
+        <div role="alert" class="flex items-center gap-gutter-xs text-on-status-out">
+          <span class="material-symbols-outlined text-[16px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Add at least one ingredient</span>
+        </div>
+
+        <!-- Add ingredient Button -->
+        <!-- COMPONENT: button-secondary-with-icon -->
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl rounded-full bg-surface-container border border-outline text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add ingredient</span>
+        </button>
+      </section>
+
+      <!-- Save Recipe Primary Button -->
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Save recipe</span>
+      </button>
+
+    </main>
+
+  </div>
+
+
+</body></html>
