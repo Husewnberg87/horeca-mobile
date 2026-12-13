@@ -1,12 +1,9 @@
-import { useSession } from '@/store/session';
-import { Screen, Txt } from '@/ui';
+import { TopBar } from '@/features/TopBar';
+import { Screen } from '@/ui';
 
 // Placeholder: Home is written test-first later.
 export default function Home() {
-  const name = useSession((s) => s.business?.name);
   return (
-    <Screen>
-      <Txt variant="title">{name}</Txt>
-    </Screen>
+    <Screen tabs header={<TopBar />}>{null}</Screen>
   );
 }

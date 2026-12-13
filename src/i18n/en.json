@@ -162,7 +162,12 @@
     "empty": "No alerts yet.",
     "LOW_STOCK": "Low stock · {{name}}",
     "OUT_OF_STOCK": "Out of stock · {{name}}",
-    "STOCK_RESTORED": "Stock restored · {{name}}"
+    "STOCK_RESTORED": "Stock restored · {{name}}",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "isUnread": "Unread",
+    "leftBody": "{{qty}} left · minimum {{min}}",
+    "restoredBody": "Back up to {{qty}} · minimum {{min}}"
   },
   "more": {
     "title": "More",

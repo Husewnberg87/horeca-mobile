@@ -3,7 +3,7 @@ import { useLocales } from 'expo-localization';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import type { Auth, Business } from '@/api/types';
 import { useSession } from '@/store/session';
-import { fetchMock, reply } from './fakes';
+import { fetchMock, reply, streams } from './fakes';
 
 export const auth: Auth = { accessToken: 'token', user: { id: 1, email: 'elena@horeca.test', fullName: 'Elena Rostova' } };
 export const cafe: Business = { id: 3, name: 'Corner Café', myRole: 'MANAGER' };
@@ -17,6 +17,8 @@ export function server(routes: Record<string, (body: any) => Answer>) {
     const key = `${init.method} ${url.split('/api/v1')[1]}`;
     // A route without a query answers any query.
     const route = routes[key] ?? routes[key.split('?')[0]];
+    // Every tab screen asks for the number on the bell.
+    if (!route && key.endsWith('/notifications/unread-count')) return reply(200, { unread: 0 });
     if (!route) throw new Error(`No fake reply for ${key}`);
     return route(init.body ? JSON.parse(init.body) : undefined);
   });
@@ -39,6 +41,7 @@ export async function openApp({ loggedIn, business, language = 'en' }: State = {
 
 export async function resetApp() {
   fetchMock.mockReset();
+  streams.length = 0;
   globalThis.fetch = fetchMock;
   await useSession.getState().signOut();
   useSession.setState({ ready: false });

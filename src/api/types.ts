@@ -27,3 +27,7 @@ export interface Member { userId: number; fullName: string }
 export type StockChange =
   | { kind: 'stock-in' | 'stock-out'; body: { quantity: number; unit: Unit; movementType: MovementType; note?: string } }
   | { kind: 'threshold'; body: { minimumStockThreshold: number; unit: Unit } };
+export interface Alert {
+  id: number; inventoryId: number; type: 'LOW_STOCK' | 'OUT_OF_STOCK' | 'STOCK_RESTORED';
+  title: string; message: string; read: boolean; createdAt: string;
+}

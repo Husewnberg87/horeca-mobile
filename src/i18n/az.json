@@ -160,9 +160,14 @@
     "markAll": "Hamısını oxunmuş et",
     "unread": "{{count}} oxunmamış",
     "empty": "Hələ bildiriş yoxdur.",
-    "LOW_STOCK": "Az qalıb · {{name}}",
-    "OUT_OF_STOCK": "Bitib · {{name}}",
-    "STOCK_RESTORED": "Ehtiyat bərpa olundu · {{name}}"
+    "LOW_STOCK": "Stok azalıb · {{name}}",
+    "OUT_OF_STOCK": "Stokda yoxdur · {{name}}",
+    "STOCK_RESTORED": "Stok bərpa olunub · {{name}}",
+    "unread_one": "{{count}} oxunmamış",
+    "unread_other": "{{count}} oxunmamış",
+    "isUnread": "Oxunmamış",
+    "leftBody": "{{qty}} qalıb · minimum {{min}}",
+    "restoredBody": "{{qty}}-ə qalxıb · minimum {{min}}"
   },
   "more": {
     "title": "Daha çox",

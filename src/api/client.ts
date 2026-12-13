@@ -2,7 +2,7 @@ import { useSession } from '@/store/session';
 import type { Shortage } from './types';
 
 // 10.0.2.2 is the host PC as seen from the Android emulator.
-const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:8080/api/v1';
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:8080/api/v1';
 const TIMEOUT_MS = 15_000;
 
 export type ErrorKind = 'network' | 'credentials' | 'session' | 'forbidden' | 'invalid' | 'stock' | 'unknown';

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
-import type { InventoryItem, Member, Movement, MovementType, Page, Recipe, Sale, SaleRequest, StockChange } from '@/api/types';
+import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Recipe, Sale, SaleRequest, StockChange } from '@/api/types';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 
@@ -60,6 +60,30 @@ export function useStockChange(itemId: number) {
   return useMutation({
     mutationFn: ({ kind, body }: StockChange) =>
       api(`/businesses/${id}/inventory/${itemId}/${kind}`, { method: kind === 'threshold' ? 'PUT' : 'POST', body }),
+    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+  });
+}
+
+export const useAlerts = () => useList<Alert>('notifications', '/notifications?size=100');
+
+export function useUnreadCount() {
+  const id = useBusinessId();
+  return useQuery({
+    queryKey: [id, 'unread'],
+    queryFn: () => api<{ unread: number }>(`/businesses/${id}/notifications/unread-count`),
+    enabled: id !== undefined,
+    select: (data) => data.unread,
+  });
+}
+
+export function useMarkRead() {
+  const id = useBusinessId();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (alert: number | 'all') =>
+      alert === 'all'
+        ? api(`/businesses/${id}/notifications/read-all`, { method: 'POST' })
+        : api(`/businesses/${id}/notifications/${alert}/read`, { method: 'PATCH' }),
     onSettled: () => client.invalidateQueries({ queryKey: [id] }),
   });
 }

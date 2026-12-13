@@ -124,7 +124,7 @@ export function Screen({ children, header, footer, tabs }: { children: ReactNode
   );
 }
 
-export function Header({ title, fallback }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' }) {
+export function Header({ title, fallback, right }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' | '/home'; right?: ReactNode }) {
   const c = useColors();
   const { t } = useTranslation();
   return (
@@ -137,7 +137,8 @@ export function Header({ title, fallback }: { title: string; fallback: '/welcome
         style={[styles.iconButton, { backgroundColor: c.card, borderColor: c.border }]}>
         <Icon name="arrow-left" />
       </Pressable>
-      <Txt variant="title">{title}</Txt>
+      <Txt variant="title" style={{ flex: 1 }}>{title}</Txt>
+      {right}
     </View>
   );
 }
