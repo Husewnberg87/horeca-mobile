@@ -8,6 +8,8 @@ const UNITS = {
 
 export type Unit = keyof typeof UNITS;
 
+export const UNIT_LIST = Object.keys(UNITS) as Unit[];
+
 export const compatibleUnits = (unit: Unit): Unit[] =>
   (Object.keys(UNITS) as Unit[]).filter((other) => UNITS[other].kind === UNITS[unit].kind);
 

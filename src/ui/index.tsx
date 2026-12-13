@@ -124,7 +124,7 @@ export function Screen({ children, header, footer, tabs }: { children: ReactNode
   );
 }
 
-export function Header({ title, fallback, right }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' | '/home' | '/menu' | '/more'; right?: ReactNode }) {
+export function Header({ title, fallback, right }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' | '/home' | '/menu' | '/more' | '/products'; right?: ReactNode }) {
   const c = useColors();
   const { t } = useTranslation();
   return (
@@ -164,7 +164,7 @@ export function SearchField({ label, value, onChangeText }: { label: string; val
 export function Chips<T extends string>({ value, onChange, options }: { value: T; onChange: (value: T) => void; options: { value: T; label: string; name?: string }[] }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: 'row', gap: 8 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {options.map((option) => {
         const selected = option.value === value;
         return (

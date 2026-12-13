@@ -8,6 +8,8 @@ import { useInventory } from '@/features/queries';
 import { LevelBar, StatusPill } from '@/features/stockParts';
 import { TopBar } from '@/features/TopBar';
 import { formatQuantity } from '@/lib/format';
+import { canDo } from '@/lib/permissions';
+import { useSession } from '@/store/session';
 import { useColors } from '@/theme/useColors';
 import { Button, Chips, Screen, SearchField, Txt } from '@/ui';
 
@@ -17,6 +19,7 @@ export default function Stock() {
   const c = useColors();
   const { t } = useTranslation();
   const inventory = useInventory();
+  const manager = useSession((s) => canDo(s.business?.myRole, 'editCatalogue'));
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const items = inventory.data?.filter(
@@ -29,6 +32,7 @@ export default function Stock() {
         <Txt variant="title">{t('stock.title')}</Txt>
         {inventory.data && <Txt variant="small" color="muted">{t('common.items', { count: inventory.data.length })}</Txt>}
       </View>
+      {manager && <Button title={t('tracking.start')} icon="plus" kind="secondary" onPress={() => router.push('/start-tracking')} />}
       <SearchField label={t('stock.search')} value={search} onChangeText={setSearch} />
       <Chips
         value={filter}

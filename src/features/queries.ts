@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
-import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
+import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 
@@ -81,6 +81,35 @@ export function useUpdateRecipe() {
 }
 
 export const useInventory = () => useList<InventoryItem>('inventory', '/inventory?size=200');
+
+export const useProducts = () => useList<Product>('products', '/products?size=200');
+
+/** The server keeps no list of categories, so they come from the products. */
+export const categoriesOf = (products: Product[] | undefined) =>
+  [...new Set(products?.flatMap((p) => (p.category ? [p.category] : [])))].sort((a, b) => a.localeCompare(b));
+
+/** A request that changes the business's data. `onSuccess` runs even if the form is gone by then. */
+function useChange<T>(send: (id: number | undefined, value: T) => Promise<unknown>, onSuccess: () => void) {
+  const id = useBusinessId();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (value: T) => send(id, value),
+    onSuccess,
+    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+  });
+}
+
+export const useSaveProduct = (productId: number | undefined, onSuccess: () => void) =>
+  useChange<ProductDraft>(
+    (id, body) => api(`/businesses/${id}/products${productId === undefined ? '' : `/${productId}`}`, { method: productId === undefined ? 'POST' : 'PUT', body }),
+    onSuccess,
+  );
+
+export const useDeleteProduct = (onSuccess: () => void) =>
+  useChange<number>((id, productId) => api(`/businesses/${id}/products/${productId}`, { method: 'DELETE' }), onSuccess);
+
+export const useStartTracking = (onSuccess: () => void) =>
+  useChange<TrackingRequest>((id, body) => api(`/businesses/${id}/inventory`, { method: 'POST', body }), onSuccess);
 
 export function useRecordSale() {
   const id = useBusinessId();

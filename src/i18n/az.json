@@ -206,7 +206,8 @@
     "title": "Daha çox",
     "profile": "Profil",
     "alerts": "Bildirişlər",
-    "history": "Satış tarixçəsi"
+    "history": "Satış tarixçəsi",
+    "products": "Məhsullar"
   },
   "profile": {
     "title": "Profil",
@@ -245,5 +246,40 @@
     "month9": "okt",
     "month10": "noy",
     "month11": "dek"
+  },
+  "products": {
+    "title": "Məhsullar",
+    "search": "Məhsul axtar...",
+    "new": "Yeni məhsul",
+    "editTitle": "Məhsula düzəliş",
+    "edit": "Düzəliş et",
+    "empty": "Hələ məhsul yoxdur.",
+    "category": "Kateqoriya",
+    "baseUnit": "Əsas ölçü vahidi",
+    "baseUnitIs": "Əsas vahid: {{unit}}",
+    "unitLocked": "Anbar izlənməyə başlayandan sonra vahid dəyişdirilmir.",
+    "unitRequired": "Vahid seçin",
+    "nameUsed": "Bu adda məhsul artıq var",
+    "save": "Məhsulu saxla",
+    "stock": "Cari qalıq",
+    "untracked": "Hələ izlənmir.",
+    "delete": "Məhsulu sil",
+    "deleteAsk": "{{name}} silinsin?",
+    "deleteHint": "Bunu geri qaytarmaq olmur.",
+    "deleteConfirm": "Sil",
+    "blocked": "{{name}} silinə bilməz",
+    "blockedHint": "Anbarı izlənir və tarixçəsi saxlanılır, ona görə bu məhsul silinə bilməz.",
+    "ok": "Oldu"
+  },
+  "tracking": {
+    "title": "Anbarda izləməyə başla",
+    "start": "İzləməyə başla",
+    "product": "Məhsul",
+    "quantity": "İlkin miqdar",
+    "minimum": "Minimum qalıq",
+    "minimumHint": "Qalıq bu miqdara düşəndə bildiriş alacaqsınız.",
+    "none": "Bütün məhsullar artıq izlənir.",
+    "productRequired": "Məhsul seçin",
+    "already": "Bu məhsul artıq izlənir"
   }
 }

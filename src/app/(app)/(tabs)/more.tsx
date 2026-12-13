@@ -11,6 +11,7 @@ export default function More() {
     <Screen tabs header={<TopBar />}>
       <Txt variant="title">{t('more.title')}</Txt>
       {/* Reports, team, suppliers and the rest get a row when their screens exist. */}
+      <Entry icon="shape-outline" label={t('more.products')} onPress={() => router.push('/products')} />
       <Entry icon="account-outline" label={t('more.profile')} onPress={() => router.push('/profile')} />
       <Entry icon="swap-horizontal" label={t('business.switch')} onPress={() => router.push('/businesses')} />
     </Screen>

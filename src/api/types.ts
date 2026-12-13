@@ -8,13 +8,16 @@ export interface Business { id: number; name: string; myRole: Role }
 export interface Shortage { inventoryId: number; productName: string; required: number; available: number; unit: Unit }
 export interface Page<T> { content: T[] }
 export interface InventoryItem {
-  id: number; productName: string; currentQuantity: number; minimumStockThreshold: number;
+  id: number; productId: number; productName: string; currentQuantity: number; minimumStockThreshold: number;
   unit: Unit; status: 'IN_STOCK' | 'LOW_STOCK' | 'OUT_OF_STOCK';
 }
 /** `id` is missing on an ingredient that has not been saved yet. */
 export interface Ingredient { id?: number; inventoryId: number; productName: string; quantity: number; unit: Unit }
 export interface Recipe { id: number; name: string; description?: string; sellingPrice?: number; active: boolean; ingredients: Ingredient[] }
 export interface RecipeDraft { name: string; description?: string; sellingPrice: number; ingredients: Ingredient[] }
+export interface Product { id: number; name: string; description?: string | null; category?: string | null; baseUnit: Unit }
+export type ProductDraft = Omit<Product, 'id'>;
+export interface TrackingRequest { productId: number; initialQuantity: number; minimumStockThreshold: number; unit: Unit }
 export interface SaleRequest { items: { recipeId: number; quantity: number }[]; note?: string }
 export interface Sale {
   id: number; totalAmount: number; createdAt: string;

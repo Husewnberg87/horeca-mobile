@@ -206,7 +206,8 @@
     "title": "More",
     "profile": "Profile",
     "alerts": "Alerts",
-    "history": "Sales history"
+    "history": "Sales history",
+    "products": "Products"
   },
   "profile": {
     "title": "Profile",
@@ -245,5 +246,40 @@
     "month9": "Oct",
     "month10": "Nov",
     "month11": "Dec"
+  },
+  "products": {
+    "title": "Products",
+    "search": "Search products...",
+    "new": "New product",
+    "editTitle": "Edit product",
+    "edit": "Edit",
+    "empty": "No products yet.",
+    "category": "Category",
+    "baseUnit": "Base unit",
+    "baseUnitIs": "Base unit: {{unit}}",
+    "unitLocked": "The unit is locked once stock is tracked.",
+    "unitRequired": "Choose a unit",
+    "nameUsed": "A product with this name already exists",
+    "save": "Save product",
+    "stock": "Current stock",
+    "untracked": "Not tracked yet.",
+    "delete": "Delete product",
+    "deleteAsk": "Delete {{name}}?",
+    "deleteHint": "This cannot be undone.",
+    "deleteConfirm": "Delete",
+    "blocked": "Cannot delete {{name}}",
+    "blockedHint": "Its stock is tracked and the history is kept, so this product cannot be deleted.",
+    "ok": "OK"
+  },
+  "tracking": {
+    "title": "Start tracking stock",
+    "start": "Start tracking",
+    "product": "Product",
+    "quantity": "Starting quantity",
+    "minimum": "Low stock minimum",
+    "minimumHint": "You are alerted when stock falls to this amount.",
+    "none": "Every product is already tracked.",
+    "productRequired": "Choose a product",
+    "already": "This product is already tracked"
   }
 }
