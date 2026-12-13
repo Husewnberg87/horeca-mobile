@@ -210,7 +210,8 @@
     "products": "Məhsullar",
     "suppliers": "Təchizatçılar",
     "team": "Komanda",
-    "settings": "Biznes ayarları"
+    "settings": "Biznes ayarları",
+    "reports": "Hesabatlar"
   },
   "profile": {
     "title": "Profil",
@@ -349,5 +350,33 @@
     "done": "hazırdır",
     "todo": "edilməyib",
     "hide": "Gizlət"
+  },
+  "history": {
+    "count": "Satışların sayı",
+    "revenue": "Gəlir",
+    "empty": "Bu dövrdə satış yoxdur.",
+    "sale": "Satışın təfsilatı",
+    "soldBy": "Satan: {{name}}",
+    "items": "Məhsullar",
+    "used": "İstifadə olunan inqrediyentlər"
+  },
+  "reports": {
+    "sales": "Satış xülasəsi",
+    "most": "Ən çox işlənən",
+    "consumption": "İnqrediyent sərfi",
+    "movements": "Stok hərəkətləri",
+    "out": "Bitənlər",
+    "count": "Satışlar",
+    "itemsSold": "Satılan məhsullar",
+    "daily": "Günlük gəlir",
+    "highest": "Ən yüksək {{amount}}",
+    "nothingUsed": "Bu dövrdə heç nə işlənməyib.",
+    "ingredient": "İnqrediyent",
+    "totalUsed": "Cəmi işlənən",
+    "average": "Günlük orta",
+    "dailyUse": "Günlük sərf",
+    "more": "Daha çox göstər",
+    "nothingOut": "Heç nə bitməyib.",
+    "minimum": "minimum {{qty}}"
   }
 }

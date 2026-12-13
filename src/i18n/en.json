@@ -210,7 +210,8 @@
     "products": "Products",
     "suppliers": "Suppliers",
     "team": "Team",
-    "settings": "Business settings"
+    "settings": "Business settings",
+    "reports": "Reports"
   },
   "profile": {
     "title": "Profile",
@@ -349,5 +350,33 @@
     "done": "done",
     "todo": "to do",
     "hide": "Hide"
+  },
+  "history": {
+    "count": "Total sales",
+    "revenue": "Revenue",
+    "empty": "No sales in this period.",
+    "sale": "Sale detail",
+    "soldBy": "Sold by {{name}}",
+    "items": "Items",
+    "used": "Ingredients used"
+  },
+  "reports": {
+    "sales": "Sales summary",
+    "most": "Most consumed",
+    "consumption": "Ingredient consumption",
+    "movements": "Stock movements",
+    "out": "Out of stock",
+    "count": "Sales",
+    "itemsSold": "Items sold",
+    "daily": "Daily revenue",
+    "highest": "Highest {{amount}}",
+    "nothingUsed": "Nothing was used in this period.",
+    "ingredient": "Ingredient",
+    "totalUsed": "Total used",
+    "average": "Daily average",
+    "dailyUse": "Daily use",
+    "more": "Show more",
+    "nothingOut": "Nothing is out of stock.",
+    "minimum": "minimum {{qty}}"
   }
 }

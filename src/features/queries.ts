@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { api } from '@/api/client';
-import type { Alert, Business, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Supplier, SupplierDraft, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
+import type { Alert, Business, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Supplier, SupplierDraft, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale, SaleDetail, Consumed, Consumption, LoggedMovement } from '@/api/types';
 import type { Role } from '@/lib/permissions';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
@@ -260,13 +260,14 @@ export function useOverview() {
 }
 
 /**
- * The phone's own day. The server's reports follow UTC days, so the sales are fetched and cut here.
- * It returns at most 200 at a time, so every page is read.
+ * The sales of the last `days` days of the phone, today included. The server's dates are UTC ones,
+ * so the sales are fetched and cut here. It returns at most 200 at a time, so every page is read.
  */
-export function useTodaySales() {
+export function useSales(days: number) {
   const id = useBusinessId();
   const start = new Date();
   start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - (days - 1));
   const from = utcDate(start);
   const to = utcDate(new Date());
   return useQuery({
@@ -283,4 +284,48 @@ export function useTodaySales() {
     },
     enabled: id !== undefined,
   });
+}
+
+export const useTodaySales = () => useSales(1);
+
+export function useSale(saleId: number) {
+  const id = useBusinessId();
+  return useQuery({ queryKey: [id, 'sale', saleId], queryFn: () => api<SaleDetail>(`/businesses/${id}/sales/${saleId}`), enabled: id !== undefined });
+}
+
+/** The server's reports count in UTC days. These are the last `days` of them, newest last. */
+export const serverDays = (days: number) => Array.from({ length: days }, (_, i) => utcDate(new Date(Date.now() - (days - 1 - i) * 86_400_000)));
+
+const range = (days: number) => `from=${serverDays(days)[0]}&to=${utcDate(new Date())}`;
+
+export function useMostConsumed(days: number) {
+  const dates = range(days);
+  return useReport<Consumed[]>(`consumed:${dates}`, `/reports/most-consumed?${dates}`);
+}
+
+export function useConsumption(itemId: number, days: number) {
+  const dates = range(days);
+  return useReport<Consumption>(`consumption:${itemId}:${dates}`, `/reports/consumption/${itemId}?${dates}`);
+}
+
+export const useOutOfStock = () => useReport<InventoryItem[]>('outOfStock', '/reports/out-of-stock');
+
+/** Every change to any stock in the last 30 days, 50 at a time. */
+export function useMovementLog(type?: MovementType) {
+  const id = useBusinessId();
+  const dates = range(30);
+  const filter = type ? `&type=${type}` : '';
+  return useInfiniteQuery({
+    queryKey: [id, 'log', dates, type ?? ''],
+    queryFn: ({ pageParam }) => api<{ content: LoggedMovement[]; totalPages: number }>(`/businesses/${id}/reports/stock-movements?${dates}${filter}&size=50&page=${pageParam}`),
+    initialPageParam: 0,
+    getNextPageParam: (last, pages) => (pages.length < last.totalPages ? pages.length : undefined),
+    enabled: id !== undefined,
+  });
+}
+
+/** An answer that is used as it comes. */
+function useReport<T>(name: string, path: string) {
+  const id = useBusinessId();
+  return useQuery({ queryKey: [id, name], queryFn: () => api<T>(`/businesses/${id}${path}`), enabled: id !== undefined });
 }

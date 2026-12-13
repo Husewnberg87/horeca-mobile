@@ -4,10 +4,11 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 import type { InventoryItem, TodaySale } from '@/api/types';
 import { errorText } from '@/features/errorText';
 import { useOverview, useTodaySales } from '@/features/queries';
+import { SaleRow } from '@/features/SaleRow';
 import { SetupChecklist } from '@/features/SetupChecklist';
 import { StatusPill } from '@/features/stockParts';
 import { TopBar } from '@/features/TopBar';
-import { formatMoney, formatQuantity, formatTime } from '@/lib/format';
+import { formatMoney, formatQuantity } from '@/lib/format';
 import { canDo } from '@/lib/permissions';
 import { useSession } from '@/store/session';
 import { useColors } from '@/theme/useColors';
@@ -165,7 +166,7 @@ function LowRow({ item }: { item: InventoryItem }) {
 }
 
 function RecentSales() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const userId = useSession((s) => s.user?.id);
   const sales = useTodaySales();
   const mine = sales.data?.filter((s) => s.soldBy === userId).slice(0, 5);
@@ -174,22 +175,7 @@ function RecentSales() {
       <Txt variant="heading">{t('home.recentSales')}</Txt>
       <Part query={sales}>
         {mine?.length === 0 && <Txt color="muted">{t('home.noSales')}</Txt>}
-        {mine?.map((sale) => {
-          const items = sale.items.map((i) => `${i.recipeName} ×${i.quantity}`).join(', ');
-          const time = formatTime(sale.createdAt);
-          const amount = sale.totalAmount == null ? '—' : formatMoney(sale.totalAmount, i18n.language);
-          return (
-            <Card key={sale.id}>
-              <View accessible accessibilityLabel={`${items}, ${time}, ${amount}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <View style={{ flex: 1 }}>
-                  <Txt variant="strong">{items}</Txt>
-                  <Txt variant="small" color="muted">{time}</Txt>
-                </View>
-                <Txt variant="heading">{amount}</Txt>
-              </View>
-            </Card>
-          );
-        })}
+        {mine?.map((sale) => <SaleRow key={sale.id} sale={sale} />)}
       </Part>
     </>
   );

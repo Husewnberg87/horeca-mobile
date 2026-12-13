@@ -40,4 +40,12 @@ export interface Alert {
   title: string; message: string; read: boolean; createdAt: string;
 }
 export interface TodaySale { id: number; soldBy: number; totalAmount?: number | null; createdAt: string; items: { recipeName: string; quantity: number }[] }
+export interface SaleDetail extends TodaySale {
+  note?: string | null;
+  items: { id: number; recipeName: string; quantity: number; unitPrice?: number | null; lineTotal?: number | null }[];
+  deductions: Sale['deductions'];
+}
+export interface Consumed { inventoryId: number; productName: string; unit: Unit; totalConsumed: number }
+export interface Consumption { unit: Unit; totalConsumed: number; daily: { date: string; consumed: number }[] }
+export interface LoggedMovement extends Movement { productName: string }
 export interface Overview { totalItems: number; inStock: number; lowStock: number; outOfStock: number; items: InventoryItem[] }

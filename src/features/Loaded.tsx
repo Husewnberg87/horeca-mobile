@@ -7,7 +7,7 @@ import { Button, Txt } from '@/ui';
 import { errorText } from './errorText';
 
 /** Shows the data once it is there, and until then that it is loading or could not be. */
-export function Loaded<T>({ query, children }: { query: UseQueryResult<T>; children: (data: T) => ReactNode }) {
+export function Loaded<T>({ query, children }: { query: Pick<UseQueryResult<T>, 'data' | 'error' | 'refetch'>; children: (data: T) => ReactNode }) {
   const c = useColors();
   const { t } = useTranslation();
   if (query.data !== undefined) return children(query.data);
