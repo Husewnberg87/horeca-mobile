@@ -17,7 +17,7 @@ import { Button, Card, Screen, Txt } from '@/ui';
 export default function Home() {
   const role = useSession((s) => s.business?.myRole);
   return (
-    <Screen tabs header={<TopBar />}>
+    <Screen refresh tabs header={<TopBar />}>
       {canDo(role, 'viewRevenue') ? <ManagerHome /> : <EmployeeHome />}
     </Screen>
   );
@@ -155,7 +155,7 @@ function LowRow({ item }: { item: InventoryItem }) {
       accessibilityRole="button"
       accessibilityLabel={`${item.productName}, ${t(`status.${item.status}`)}, ${detail}`}
       onPress={() => router.push({ pathname: '/stock-item/[id]', params: { id: item.id } })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
       <View style={{ flex: 1 }}>
         <Txt variant="strong">{item.productName}</Txt>
         <Txt variant="small" color="muted">{detail}</Txt>

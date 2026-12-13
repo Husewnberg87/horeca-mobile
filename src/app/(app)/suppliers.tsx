@@ -18,7 +18,7 @@ export default function Suppliers() {
   const [search, setSearch] = useState('');
 
   return (
-    <Screen header={<Header title={t('suppliers.title')} fallback="/more" />}>
+    <Screen refresh header={<Header title={t('suppliers.title')} fallback="/more" />}>
       <SearchField label={t('suppliers.search')} value={search} onChangeText={setSearch} />
       {manager && <Button title={t('suppliers.new')} icon="plus" onPress={() => router.push({ pathname: '/supplier-form/[id]', params: { id: 'new' } })} />}
       <Loaded query={suppliers}>
@@ -45,7 +45,7 @@ function Row({ supplier }: { supplier: Supplier }) {
       accessibilityRole="button"
       accessibilityLabel={[supplier.name, supplier.contactPerson, count].filter(Boolean).join(', ')}
       onPress={() => router.push({ pathname: '/supplier/[id]', params: { id: supplier.id } })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
       <View style={{ flex: 1 }}>
         <Txt variant="strong">{supplier.name}</Txt>
         {!!supplier.contactPerson && <Txt variant="small" color="muted">{supplier.contactPerson}</Txt>}

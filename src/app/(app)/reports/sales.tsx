@@ -29,7 +29,7 @@ export default function SalesSummary() {
     });
 
   return (
-    <Screen header={<Header title={t('reports.sales')} fallback="/reports" />}>
+    <Screen refresh header={<Header title={t('reports.sales')} fallback="/reports" />}>
       <Periods value={days} onChange={setDays} />
       <Loaded query={sales}>
         {(list) => {

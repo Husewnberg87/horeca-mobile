@@ -228,7 +228,8 @@
     "network": "Serverə qoşulmaq mümkün olmadı.",
     "forbidden": "İcazə yoxdur",
     "forbiddenHint": "Bunu yalnız menecer edə bilər.",
-    "generic": "Nəsə səhv getdi."
+    "generic": "Nəsə səhv getdi.",
+    "notSent": "Göndərilmədi: internet yoxdur."
   },
   "date": {
     "day0": "B.",

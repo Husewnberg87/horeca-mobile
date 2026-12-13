@@ -83,7 +83,7 @@ export function RecipeForm({ recipe, onPartial }: { recipe?: Recipe; onPartial: 
         const label = `${i.productName}, ${formatQuantity(i.quantity, i.unit, i18n.language)}`;
         return (
           <View key={i.inventoryId} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card }}>
-            <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => setSheet(i)} style={{ flex: 1 }}>
+            <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => setSheet(i)} style={{ minHeight: 44, flex: 1 }}>
               <Txt variant="strong">{i.productName}</Txt>
               <Txt variant="small" color="muted">{formatQuantity(i.quantity, i.unit, i18n.language)}</Txt>
             </Pressable>

@@ -24,7 +24,7 @@ export default function Products() {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <Screen header={<Header title={t('products.title')} fallback="/more" />}>
+    <Screen refresh header={<Header title={t('products.title')} fallback="/more" />}>
       <SearchField label={t('products.search')} value={search} onChangeText={setSearch} />
       {categories.length > 0 && (
         <Chips value={category} onChange={setCategory} options={[{ value: '', label: t('stock.all') }, ...categories.map((name) => ({ value: name, label: name }))]} />
@@ -51,7 +51,7 @@ function Row({ product }: { product: Product }) {
       accessibilityRole="button"
       accessibilityLabel={[product.name, product.category, product.baseUnit].filter(Boolean).join(', ')}
       onPress={() => router.push({ pathname: '/product/[id]', params: { id: product.id } })}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
       <View style={{ flex: 1 }}>
         <Txt variant="strong">{product.name}</Txt>
         {!!product.category && <Txt variant="small" color="muted">{product.category}</Txt>}

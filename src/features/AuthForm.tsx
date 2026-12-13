@@ -83,7 +83,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           autoCapitalize: 'none',
           hint: register ? t('auth.passwordHint') : undefined,
           right: (
-            <Pressable accessibilityRole="button" onPress={() => setShown(!shown)} hitSlop={12} accessibilityLabel={t(shown ? 'auth.hide' : 'auth.show')} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+            <Pressable accessibilityRole="button" onPress={() => setShown(!shown)} hitSlop={12} accessibilityLabel={t(shown ? 'auth.hide' : 'auth.show')} style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 }}>
               <Icon name={shown ? 'eye-off-outline' : 'eye-outline'} size={18} color={c.primary} />
               <Txt variant="label" color="primary">{t(shown ? 'auth.hide' : 'auth.show')}</Txt>
             </Pressable>

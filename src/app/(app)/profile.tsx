@@ -46,7 +46,7 @@ export default function Profile() {
         accessibilityRole="button"
         accessibilityLabel={`${t('profile.business')}, ${business?.name}`}
         onPress={() => router.push('/businesses')}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card }}>
+        style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card }}>
         <Icon name="storefront-outline" color={c.primary} />
         <View style={{ flex: 1 }}>
           <Txt variant="small" color="muted">{t('profile.business')}</Txt>

@@ -35,7 +35,7 @@ export function LinkSheet({ supplier, onClose, onLink }: { supplier: Supplier; o
                     accessibilityLabel={p.name}
                     accessibilityState={{ selected }}
                     onPress={() => setChosen(p.id)}
-                    style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderWidth: 1, borderRadius: 14, borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.soft : c.card }}>
+                    style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderWidth: 1, borderRadius: 14, borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.soft : c.card }}>
                     <View style={{ flex: 1 }}>
                       <Txt variant="strong">{p.name}</Txt>
                       <Txt variant="small" color="muted">{[p.category, p.baseUnit].filter(Boolean).join(' · ')}</Txt>

@@ -12,7 +12,7 @@ export default function OutOfStock() {
   const { t, i18n } = useTranslation();
   const out = useOutOfStock();
   return (
-    <Screen header={<Header title={t('reports.out')} fallback="/reports" />}>
+    <Screen refresh header={<Header title={t('reports.out')} fallback="/reports" />}>
       <Loaded query={out}>
         {(items) => (
           <>

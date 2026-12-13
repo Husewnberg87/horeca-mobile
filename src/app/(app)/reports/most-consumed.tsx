@@ -13,7 +13,7 @@ export default function MostConsumed() {
   const [days, setDays] = useState<Days>('7');
   const consumed = useMostConsumed(Number(days));
   return (
-    <Screen header={<Header title={t('reports.most')} fallback="/reports" />}>
+    <Screen refresh header={<Header title={t('reports.most')} fallback="/reports" />}>
       <Periods value={days} onChange={setDays} />
       <Loaded query={consumed}>
         {(list) => (

@@ -27,7 +27,7 @@ export default function Stock() {
   );
 
   return (
-    <Screen tabs header={<TopBar />}>
+    <Screen refresh tabs header={<TopBar />}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Txt variant="title">{t('stock.title')}</Txt>
         {inventory.data && <Txt variant="small" color="muted">{t('common.items', { count: inventory.data.length })}</Txt>}
@@ -63,7 +63,7 @@ function ItemRow({ item }: { item: InventoryItem }) {
       accessibilityRole="button"
       accessibilityLabel={`${item.productName}, ${t(`status.${item.status}`)}, ${quantity}, ${minimum}`}
       onPress={() => router.push({ pathname: '/stock-item/[id]', params: { id: item.id } })}
-      style={({ pressed }) => ({ borderWidth: 1, borderRadius: 16, padding: 16, gap: 10, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ minHeight: 44, borderWidth: 1, borderRadius: 16, padding: 16, gap: 10, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
         <Txt variant="strong" style={{ flex: 1 }}>{item.productName}</Txt>
         <StatusPill status={item.status} />

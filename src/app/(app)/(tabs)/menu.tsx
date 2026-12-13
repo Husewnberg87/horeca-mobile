@@ -24,7 +24,7 @@ export default function Menu() {
   const visible = listed?.filter((r) => r.name.toLowerCase().includes(search.trim().toLowerCase()));
 
   return (
-    <Screen tabs header={<TopBar />}>
+    <Screen refresh tabs header={<TopBar />}>
       <Txt variant="title">{t('menu.title')}</Txt>
       <SearchField label={t('menu.search')} value={search} onChangeText={setSearch} />
       {manager && (
@@ -66,7 +66,7 @@ function RecipeRow({ recipe, onRestore, busy }: { recipe: Recipe; onRestore?: ()
         accessibilityRole="button"
         accessibilityLabel={`${recipe.name}, ${price}, ${count}`}
         onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: recipe.id } })}
-        style={({ pressed }) => ({ flex: 1, gap: 4, opacity: pressed ? 0.8 : 1 })}>
+        style={({ pressed }) => ({ minHeight: 44, flex: 1, gap: 4, opacity: pressed ? 0.8 : 1 })}>
         <Txt variant="strong">{recipe.name}</Txt>
         <Txt variant="small" color="muted">{`${price} · ${count}`}</Txt>
       </Pressable>

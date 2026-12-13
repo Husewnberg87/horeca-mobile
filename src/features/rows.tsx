@@ -6,7 +6,7 @@ import { Icon, Txt, type IconName } from '@/ui';
 /** A name with a line under it and a value on the right, read out as one thing. */
 export function Row({ label, title, detail, value, onPress }: { label: string; title: string; detail?: string; value?: ReactNode; onPress?: () => void }) {
   const c = useColors();
-  const look = { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderWidth: 1, borderRadius: 14, borderColor: c.border, backgroundColor: c.card } as const;
+  const look = { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderWidth: 1, borderRadius: 14, borderColor: c.border, backgroundColor: c.card } as const;
   const content = (
     <>
       <View style={{ flex: 1 }}>
@@ -46,7 +46,7 @@ export function Entry({ icon, label, onPress }: { icon: IconName; label: string;
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
       <Icon name={icon} color={c.primary} />
       <Txt variant="strong" style={{ flex: 1 }}>{label}</Txt>
       <Icon name="chevron-right" color={c.muted} />

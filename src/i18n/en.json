@@ -228,7 +228,8 @@
     "network": "Cannot reach the server.",
     "forbidden": "No access",
     "forbiddenHint": "Only managers can do this.",
-    "generic": "Something went wrong."
+    "generic": "Something went wrong.",
+    "notSent": "Not sent: you are offline."
   },
   "date": {
     "day0": "Sun",

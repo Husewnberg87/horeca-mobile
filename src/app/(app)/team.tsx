@@ -19,7 +19,7 @@ export default function Team() {
   const open = members.data?.find((m) => m.userId === openId);
 
   return (
-    <Screen header={<Header title={t('team.title')} fallback="/more" />}>
+    <Screen refresh header={<Header title={t('team.title')} fallback="/more" />}>
       {manager && <Button title={t('team.add')} icon="account-plus-outline" onPress={() => setAdding(true)} />}
       <Loaded query={members}>
         {(all) =>
@@ -45,7 +45,7 @@ function Row({ member, onPress }: { member: Member; onPress?: () => void }) {
       accessibilityState={{ disabled: !onPress }}
       disabled={!onPress}
       onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: c.border, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
       <View style={{ flex: 1 }}>
         <Txt variant="strong">{member.fullName}</Txt>
         <Txt variant="small" color="muted">{member.email}</Txt>

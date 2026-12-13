@@ -27,7 +27,7 @@ export default function Alerts() {
   };
 
   return (
-    <Screen
+    <Screen refresh
       header={
         <Header
           title={t('alerts.title')}
@@ -70,7 +70,7 @@ function AlertRow({ alert, onPress }: { alert: Alert; onPress: () => void }) {
       accessibilityRole="button"
       accessibilityLabel={[!alert.read && t('alerts.isUnread'), title, body, time].filter(Boolean).join(', ')}
       onPress={onPress}
-      style={({ pressed }) => ({ gap: 6, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: alert.read ? c.border : c.accent, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ minHeight: 44, gap: 6, padding: 16, borderWidth: 1, borderRadius: 16, borderColor: alert.read ? c.border : c.accent, backgroundColor: c.card, opacity: pressed ? 0.8 : 1 })}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         {!alert.read && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: c.accent }} />}
         <StatusPill status={STATUS[alert.type]} />

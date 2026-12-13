@@ -87,7 +87,7 @@ function Choice({ item, taken, selected, onPress }: { item: InventoryItem; taken
       accessibilityState={{ selected, disabled: taken }}
       disabled={taken}
       onPress={onPress}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderWidth: 1, borderRadius: 14, borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.soft : c.card, opacity: taken ? 0.5 : 1 }}>
+      style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderWidth: 1, borderRadius: 14, borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.soft : c.card, opacity: taken ? 0.5 : 1 }}>
       <View style={{ flex: 1 }}>
         <Txt variant="strong">{item.productName}</Txt>
         <Txt variant="small" color="muted">{detail}</Txt>

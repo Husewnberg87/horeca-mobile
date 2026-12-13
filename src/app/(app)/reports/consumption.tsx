@@ -14,7 +14,7 @@ export default function IngredientConsumption() {
   const { t } = useTranslation();
   const inventory = useInventory();
   return (
-    <Screen header={<Header title={t('reports.consumption')} fallback="/reports" />}>
+    <Screen refresh header={<Header title={t('reports.consumption')} fallback="/reports" />}>
       <Loaded query={inventory}>
         {(items) => (items.length === 0 ? <Txt color="muted">{t('stock.empty')}</Txt> : <Used items={items} />)}
       </Loaded>

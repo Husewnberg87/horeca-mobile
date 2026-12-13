@@ -39,7 +39,8 @@ describe('Never recording twice', () => {
   test('33. nor is it queued while offline, to be sent later', async () => {
     onlineManager.setOnline(false);
     fetchMock.mockRejectedValue(new TypeError('Network request failed'));
-    await expect(sell()).rejects.toMatchObject({ kind: 'network' });
+    await expect(sell()).rejects.toMatchObject({ kind: 'offline' });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   test('34. loading is retried once when the server is unreachable', async () => {

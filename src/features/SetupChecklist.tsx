@@ -19,8 +19,7 @@ function Steps({ businessId }: { businessId: number }) {
   const c = useColors();
   const { t } = useTranslation();
   const hide = usePrefs((s) => s.hideSetup);
-  // Home stays open under other screens. A change made there waits for every list being listened to,
-  // so the checklist only listens while Home is the screen in front.
+  // Home stays open under other screens. The checklist asks the server only while Home is in front.
   const front = useIsFocused();
   const products = useProducts(front).data;
   const inventory = useInventory(front).data;

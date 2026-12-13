@@ -37,7 +37,7 @@ export default function StockMovements() {
   };
 
   return (
-    <Screen header={<Header title={t('reports.movements')} fallback="/reports" />}>
+    <Screen refresh header={<Header title={t('reports.movements')} fallback="/reports" />}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <Chips
           value={type}

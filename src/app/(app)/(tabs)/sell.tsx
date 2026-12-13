@@ -39,7 +39,7 @@ export default function Sell() {
 
   return (
     <>
-      <Screen
+      <Screen refresh
         tabs
         header={<TopBar />}
         footer={
@@ -133,7 +133,7 @@ function Line({ line, change }: { line: CartLine; change: (recipeId: number, del
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={() => change(line.recipeId, delta)}
-      style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.soft, alignItems: 'center', justifyContent: 'center' }}>
+      style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.soft, alignItems: 'center', justifyContent: 'center' }}>
       <Icon name={icon} size={20} />
     </Pressable>
   );

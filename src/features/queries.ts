@@ -69,7 +69,7 @@ export function useSaveRecipe(recipe?: Recipe) {
         throw new PartlySaved();
       }
     },
-    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+    onSettled: () => void client.invalidateQueries({ queryKey: [id] }),
   });
 }
 
@@ -79,7 +79,7 @@ export function useUpdateRecipe() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (recipe: Recipe) => api(`/businesses/${id}/recipes/${recipe.id}`, { method: 'PUT', body: { ...details(recipe), active: recipe.active } }),
-    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+    onSettled: () => void client.invalidateQueries({ queryKey: [id] }),
   });
 }
 
@@ -98,7 +98,7 @@ function useChange<T>(send: (id: number | undefined, value: T) => Promise<unknow
   return useMutation({
     mutationFn: (value: T) => send(id, value),
     onSuccess,
-    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+    onSettled: () => void client.invalidateQueries({ queryKey: [id] }),
   });
 }
 
@@ -138,7 +138,7 @@ export function useRecordSale() {
     mutationFn: (body: SaleRequest) => api<Sale>(`/businesses/${id}/sales`, { method: 'POST', body }),
     onSuccess: () => useCart.getState().clear(),
     // Whatever happened, stock and menu may have changed. Waiting keeps the result screen up to date.
-    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+    onSettled: () => void client.invalidateQueries({ queryKey: [id] }),
   });
 }
 
@@ -189,7 +189,7 @@ export function useRemoveMember(onSuccess: () => void) {
       router.replace('/businesses');
       await useSession.getState().setBusiness(null);
     },
-    onSettled: (_, error, userId) => (error || !self(userId) ? client.invalidateQueries({ queryKey: [id] }) : undefined),
+    onSettled: (_, error, userId) => void (error || !self(userId) ? client.invalidateQueries({ queryKey: [id] }) : undefined),
   });
 }
 
@@ -226,7 +226,7 @@ export function useStockChange(itemId: number) {
   return useMutation({
     mutationFn: ({ kind, body }: StockChange) =>
       api(`/businesses/${id}/inventory/${itemId}/${kind}`, { method: kind === 'threshold' ? 'PUT' : 'POST', body }),
-    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+    onSettled: () => void client.invalidateQueries({ queryKey: [id] }),
   });
 }
 
@@ -250,7 +250,7 @@ export function useMarkRead() {
       alert === 'all'
         ? api(`/businesses/${id}/notifications/read-all`, { method: 'POST' })
         : api(`/businesses/${id}/notifications/${alert}/read`, { method: 'PATCH' }),
-    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+    onSettled: () => void client.invalidateQueries({ queryKey: [id] }),
   });
 }
 

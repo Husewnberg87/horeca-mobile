@@ -20,7 +20,7 @@ export default function SalesHistory() {
   const revenue = useSession((s) => canDo(s.business?.myRole, 'viewRevenue'));
 
   return (
-    <Screen header={<Header title={t('more.history')} fallback="/more" />}>
+    <Screen refresh header={<Header title={t('more.history')} fallback="/more" />}>
       <Periods value={days} onChange={setDays} />
       <Loaded query={sales}>
         {(list) => (

@@ -66,7 +66,7 @@ export function TrackingForm({ products, initial }: { products: Product[]; initi
                 setProductId(p.id);
                 setUnit(undefined);
               }}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderWidth: 1, borderRadius: 14, borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.soft : c.card }}>
+              style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderWidth: 1, borderRadius: 14, borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.soft : c.card }}>
               <Txt variant="strong" style={{ flex: 1 }}>{p.name}</Txt>
               {selected && <Icon name="check-circle" color={c.primary} />}
             </Pressable>

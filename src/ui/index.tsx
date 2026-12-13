@@ -1,9 +1,10 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import type { ComponentProps, ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  ActivityIndicator, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, KeyboardAvoidingView, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View,
   type StyleProp, type TextInputProps, type TextStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -109,14 +110,30 @@ export function Card({ children, onPress }: { children: ReactNode; onPress?: () 
   );
 }
 
-/** `tabs`: the screen sits above the bottom bar, which already keeps clear of the phone's edge. */
-export function Screen({ children, header, footer, tabs }: { children: ReactNode; header?: ReactNode; footer?: ReactNode; tabs?: boolean }) {
+type ScreenProps = { children: ReactNode; header?: ReactNode; footer?: ReactNode; tabs?: boolean; refresh?: boolean };
+
+/**
+ * `tabs`: the screen sits above the bottom bar, which already keeps clear of the phone's edge.
+ * `refresh`: pulling down loads what is on screen again.
+ */
+export function Screen({ children, header, footer, tabs, refresh }: ScreenProps) {
   const c = useColors();
+  const client = useQueryClient();
+  const [pulled, setPulled] = useState(false);
+  const reload = async () => {
+    setPulled(true);
+    await client.refetchQueries({ type: 'active' });
+    setPulled(false);
+  };
   const insets = useSafeAreaInsets();
   return (
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: tabs ? 0 : insets.bottom }}>
       {header}
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }}>
+      <ScrollView
+        testID="scroll"
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ padding: 16, gap: 12 }}
+        refreshControl={refresh ? <RefreshControl refreshing={pulled} onRefresh={() => void reload()} tintColor={c.primary} colors={[c.primary]} /> : undefined}>
         {children}
       </ScrollView>
       {footer && <View style={{ padding: 16, gap: 8 }}>{footer}</View>}
@@ -174,7 +191,7 @@ export function Chips<T extends string>({ value, onChange, options }: { value: T
             accessibilityLabel={option.name ?? option.label}
             accessibilityState={{ selected }}
             onPress={() => onChange(option.value)}
-            style={{ minHeight: 40, minWidth: 56, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center', borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.primary : c.card }}>
+            style={{ minHeight: 44, minWidth: 56, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center', borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.primary : c.card }}>
             <Txt variant="label" color={selected ? 'onPrimary' : 'muted'}>{option.label}</Txt>
           </Pressable>
         );
@@ -202,7 +219,7 @@ export function Sheet({ children, onClose }: { children: ReactNode; onClose: () 
 const styles = StyleSheet.create({
   button: { minHeight: 52, borderRadius: 26, borderWidth: 1, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   field: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, gap: 8 },
-  card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 14 },
+  card: { minHeight: 44, borderWidth: 1, borderRadius: 16, padding: 16, gap: 14 },
   link: { minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 6 },
   iconButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });
