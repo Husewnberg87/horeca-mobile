@@ -99,13 +99,18 @@
     "newSale": "New sale",
     "failed": "Sale failed",
     "failedHint": "Nothing was deducted from your inventory. Restock the short ingredients below to complete this order.",
-    "short": "Short ingredients ({{count}})",
-    "required": "Required",
-    "available": "Available",
     "backToSell": "Back to Sell",
     "empty": "No recipes to sell yet.",
     "out": "Out of stock",
-    "unknown": "We could not confirm whether this sale was recorded. Check the stock history before trying again."
+    "unknown": "We couldn't confirm the sale. It may have been recorded. Check stock before trying again.",
+    "none": "Nothing matches.",
+    "inOrder": "{{count}} in order",
+    "addOne": "Add one {{name}}",
+    "removeOne": "Remove one {{name}}",
+    "lowTitle": "Stock is running low",
+    "lowLine": "{{name}} · {{left}} left (min {{min}})",
+    "requiredLine": "Required: {{qty}}",
+    "availableLine": "Available: {{qty}}"
   },
   "stock": {
     "title": "Stock",

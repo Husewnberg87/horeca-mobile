@@ -99,13 +99,18 @@
     "newSale": "Yeni satış",
     "failed": "Satış alınmadı",
     "failedHint": "Anbardan heç nə silinmədi. Sifarişi tamamlamaq üçün çatışmayan inqrediyentləri artırın.",
-    "short": "Çatışmayan inqrediyentlər ({{count}})",
-    "required": "Lazımdır",
-    "available": "Mövcuddur",
     "backToSell": "Satışa qayıt",
     "empty": "Hələ satılacaq resept yoxdur.",
     "out": "Bitib",
-    "unknown": "Satışın qeyd edilib-edilmədiyini təsdiq edə bilmədik. Yenidən cəhd etməzdən əvvəl anbar tarixçəsini yoxlayın."
+    "unknown": "Satışı təsdiq edə bilmədik. O, qeyd edilmiş ola bilər. Yenidən cəhd etməzdən əvvəl anbarı yoxlayın.",
+    "none": "Heç nə tapılmadı.",
+    "inOrder": "sifarişdə {{count}}",
+    "addOne": "Bir {{name}} əlavə et",
+    "removeOne": "Bir {{name}} çıxar",
+    "lowTitle": "Anbarda azalır",
+    "lowLine": "{{name}} · {{left}} qalıb (min {{min}})",
+    "requiredLine": "Lazımdır: {{qty}}",
+    "availableLine": "Mövcuddur: {{qty}}"
   },
   "stock": {
     "title": "Anbar",

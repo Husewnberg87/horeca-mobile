@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import type { ComponentProps, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  ActivityIndicator, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type StyleProp, type TextInputProps, type TextStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -109,11 +109,12 @@ export function Card({ children, onPress }: { children: ReactNode; onPress?: () 
   );
 }
 
-export function Screen({ children, header, footer }: { children: ReactNode; header?: ReactNode; footer?: ReactNode }) {
+/** `tabs`: the screen sits above the bottom bar, which already keeps clear of the phone's edge. */
+export function Screen({ children, header, footer, tabs }: { children: ReactNode; header?: ReactNode; footer?: ReactNode; tabs?: boolean }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: tabs ? 0 : insets.bottom }}>
       {header}
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }}>
         {children}
@@ -138,6 +139,21 @@ export function Header({ title, fallback }: { title: string; fallback: '/welcome
       </Pressable>
       <Txt variant="title">{title}</Txt>
     </View>
+  );
+}
+
+/** A panel over the bottom of the screen. */
+export function Sheet({ children, onClose }: { children: ReactNode; onClose: () => void }) {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal transparent animationType="slide" onRequestClose={onClose}>
+      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: c.scrim }}>
+        <View style={{ maxHeight: '90%', backgroundColor: c.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: insets.bottom }}>
+          <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>{children}</ScrollView>
+        </View>
+      </View>
+    </Modal>
   );
 }
 

@@ -12,6 +12,7 @@ import { useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createQueryClient } from '@/api/queryClient';
 import i18n, { languageFor } from '@/i18n';
+import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 import { useColors } from '@/theme/useColors';
 
@@ -24,7 +25,7 @@ export default function RootLayout() {
   const dark = useColorScheme() === 'dark';
   const [queryClient] = useState(createQueryClient);
   const [fontsLoaded] = useFonts({ Fraunces_600SemiBold, NunitoSans_400Regular, NunitoSans_600SemiBold, NunitoSans_700Bold });
-  const { ready, token, business, restore } = useSession();
+  const { ready, token, user, business, restore } = useSession();
   const language = languageFor(useLocales()[0]?.languageCode);
 
   useEffect(() => {
@@ -43,6 +44,12 @@ export default function RootLayout() {
   useEffect(() => {
     if (!token) queryClient.clear();
   }, [token, queryClient]);
+
+  // Logging in again after an expired session keeps the order; logging out or switching business does not.
+  const owner = user && business ? `${user.id}:${business.id}` : '';
+  useEffect(() => {
+    useCart.getState().ensureOwner(owner);
+  }, [owner]);
 
   if (!ready || !fontsLoaded) return null;
 
