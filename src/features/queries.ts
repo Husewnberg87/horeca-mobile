@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
-import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Recipe, Sale, SaleRequest, StockChange } from '@/api/types';
+import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Recipe, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 
@@ -85,5 +85,36 @@ export function useMarkRead() {
         ? api(`/businesses/${id}/notifications/read-all`, { method: 'POST' })
         : api(`/businesses/${id}/notifications/${alert}/read`, { method: 'PATCH' }),
     onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+  });
+}
+
+export function useOverview() {
+  const id = useBusinessId();
+  return useQuery({ queryKey: [id, 'overview'], queryFn: () => api<Overview>(`/businesses/${id}/reports/inventory-overview`), enabled: id !== undefined });
+}
+
+/**
+ * The phone's own day. The server's reports follow UTC days, so the sales are fetched and cut here.
+ * It returns at most 200 at a time, so every page is read.
+ */
+export function useTodaySales() {
+  const id = useBusinessId();
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const from = utcDate(start);
+  const to = utcDate(new Date());
+  return useQuery({
+    queryKey: [id, 'sales', start.getTime(), to],
+    queryFn: async () => {
+      const sales: TodaySale[] = [];
+      let pages = 1;
+      for (let page = 0; page < pages; page++) {
+        const result = await api<{ content: TodaySale[]; totalPages: number }>(`/businesses/${id}/sales?from=${from}&to=${to}&size=200&page=${page}`);
+        sales.push(...result.content);
+        pages = result.totalPages;
+      }
+      return sales.filter((sale) => new Date(sale.createdAt) >= start);
+    },
+    enabled: id !== undefined,
   });
 }

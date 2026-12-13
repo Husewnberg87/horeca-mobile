@@ -76,7 +76,6 @@
   },
   "home": {
     "todaySales": "Today's sales",
-    "itemsSold": "Items sold",
     "newSale": "New sale",
     "stockIn": "Stock in",
     "logWaste": "Log waste",
@@ -86,7 +85,9 @@
     "allGood": "Everything is above its minimum.",
     "noSales": "No sales yet today.",
     "minimum": "{{qty}} · minimum {{min}}",
-    "total": "{{count}} items total"
+    "total": "{{count}} items total",
+    "sold_one": "{{count}} item sold",
+    "sold_other": "{{count}} items sold"
   },
   "sell": {
     "search": "Search menu items...",
@@ -190,5 +191,26 @@
     "forbidden": "No access",
     "forbiddenHint": "Only managers can do this.",
     "generic": "Something went wrong."
+  },
+  "date": {
+    "day0": "Sun",
+    "day1": "Mon",
+    "day2": "Tue",
+    "day3": "Wed",
+    "day4": "Thu",
+    "day5": "Fri",
+    "day6": "Sat",
+    "month0": "Jan",
+    "month1": "Feb",
+    "month2": "Mar",
+    "month3": "Apr",
+    "month4": "May",
+    "month5": "Jun",
+    "month6": "Jul",
+    "month7": "Aug",
+    "month8": "Sep",
+    "month9": "Oct",
+    "month10": "Nov",
+    "month11": "Dec"
   }
 }

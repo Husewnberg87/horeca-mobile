@@ -76,7 +76,6 @@
   },
   "home": {
     "todaySales": "Bugünkü satış",
-    "itemsSold": "Satılan məhsul",
     "newSale": "Yeni satış",
     "stockIn": "Mədaxil",
     "logWaste": "İtki yaz",
@@ -86,7 +85,9 @@
     "allGood": "Hər şey minimumdan yuxarıdır.",
     "noSales": "Bu gün hələ satış yoxdur.",
     "minimum": "{{qty}} · minimum {{min}}",
-    "total": "Cəmi {{count}} məhsul"
+    "total": "Cəmi {{count}} məhsul",
+    "sold_one": "{{count}} məhsul satılıb",
+    "sold_other": "{{count}} məhsul satılıb"
   },
   "sell": {
     "search": "Menyuda axtar...",
@@ -190,5 +191,26 @@
     "forbidden": "İcazə yoxdur",
     "forbiddenHint": "Bunu yalnız menecer edə bilər.",
     "generic": "Nəsə səhv getdi."
+  },
+  "date": {
+    "day0": "B.",
+    "day1": "B.e.",
+    "day2": "Ç.a.",
+    "day3": "Ç.",
+    "day4": "C.a.",
+    "day5": "C.",
+    "day6": "Ş.",
+    "month0": "yan",
+    "month1": "fev",
+    "month2": "mar",
+    "month3": "apr",
+    "month4": "may",
+    "month5": "iyn",
+    "month6": "iyl",
+    "month7": "avq",
+    "month8": "sen",
+    "month9": "okt",
+    "month10": "noy",
+    "month11": "dek"
   }
 }

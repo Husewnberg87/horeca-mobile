@@ -11,14 +11,23 @@ export const bakery: Business = { id: 4, name: 'Old Town Bakery', myRole: 'EMPLO
 
 type Answer = ReturnType<typeof reply> | Promise<ReturnType<typeof reply>>;
 
+const EMPTY: [string, unknown][] = [
+  ['/notifications/unread-count', { unread: 0 }],
+  ['/reports/inventory-overview', { totalItems: 0, inStock: 0, lowStock: 0, outOfStock: 0, items: [] }],
+  ['/sales', { content: [], totalPages: 0 }],
+];
+
 /** Fake server: keys look like "POST /auth/login". */
 export function server(routes: Record<string, (body: any) => Answer>) {
   fetchMock.mockImplementation(async (url: string, init: { method: string; body?: string }) => {
     const key = `${init.method} ${url.split('/api/v1')[1]}`;
     // A route without a query answers any query.
     const route = routes[key] ?? routes[key.split('?')[0]];
-    // Every tab screen asks for the number on the bell.
-    if (!route && key.endsWith('/notifications/unread-count')) return reply(200, { unread: 0 });
+    // Home and the bell are on the way to most screens, so an empty answer stands in unless a test says otherwise.
+    if (!route && key.startsWith('GET ')) {
+      const empty = EMPTY.find(([end]) => key.split('?')[0].endsWith(end));
+      if (empty) return reply(200, empty[1]);
+    }
     if (!route) throw new Error(`No fake reply for ${key}`);
     return route(init.body ? JSON.parse(init.body) : undefined);
   });

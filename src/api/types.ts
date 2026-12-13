@@ -31,3 +31,5 @@ export interface Alert {
   id: number; inventoryId: number; type: 'LOW_STOCK' | 'OUT_OF_STOCK' | 'STOCK_RESTORED';
   title: string; message: string; read: boolean; createdAt: string;
 }
+export interface TodaySale { id: number; soldBy: number; totalAmount?: number | null; createdAt: string; items: { recipeName: string; quantity: number }[] }
+export interface Overview { totalItems: number; inStock: number; lowStock: number; outOfStock: number; items: InventoryItem[] }
