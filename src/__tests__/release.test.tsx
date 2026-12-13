@@ -1,6 +1,8 @@
+/// <reference types="node" />
 import { createHash } from 'crypto';
 import { existsSync, readFileSync } from 'fs';
-import { screen } from 'expo-router/testing-library';
+import { router } from 'expo-router';
+import { act, screen } from 'expo-router/testing-library';
 import { cafe, openApp, resetApp, server } from '../../test/app';
 
 // On a phone the build fills this in from app.json. The test stand-in leaves it empty.
@@ -9,7 +11,7 @@ jest.mock('expo-constants', () => {
   return { __esModule: true, ...actual, default: { ...actual.default, expoConfig: require('../../app.json').expo } };
 });
 
-const root =  `${__dirname}/../..`;
+const root = `${__dirname}/../..`;
 const base = require('../../app.json').expo;
 
 /** The app's configuration as a build would see it, with these environment variables. */
@@ -20,6 +22,8 @@ function configFor(env: Record<string, string | undefined>) {
     else Object.assign(process.env, { [name]: value });
   }
   try {
+    // Loaded here, after the environment is set.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('../../app.config.js')({ config: base });
   } finally {
     process.env = before;
@@ -81,8 +85,6 @@ test('272. Profile shows the app version', async () => {
   await resetApp();
   server({});
   await openApp({ business: cafe });
-  const { router } = require('expo-router');
-  const { act } = require('@testing-library/react-native');
   await screen.findByTestId('tab-more');
   await act(async () => router.push('/profile'));
   expect(await screen.findByText(`Version ${base.version}`)).toBeTruthy();

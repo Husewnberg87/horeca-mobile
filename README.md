@@ -34,6 +34,7 @@ $env:E2E_EXPO_GO="1"; node --test --test-concurrency=1 test/e2e/journeys.mjs
 ```
 
 They keep their data in a business called "Test run".
+
 ## Layout
 
 | Path | Contents |
