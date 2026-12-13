@@ -31,7 +31,7 @@ export interface Movement {
   id: number; movementType: MovementType; quantity: number; previousQuantity: number; newQuantity: number;
   unit: Unit; note?: string; createdBy: number; createdAt: string;
 }
-export interface Member { userId: number; fullName: string }
+export interface Member { userId: number; fullName: string; email: string; role: Business['myRole'] }
 export type StockChange =
   | { kind: 'stock-in' | 'stock-out'; body: { quantity: number; unit: Unit; movementType: MovementType; note?: string } }
   | { kind: 'threshold'; body: { minimumStockThreshold: number; unit: Unit } };

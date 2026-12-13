@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import { api } from '@/api/client';
 import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Supplier, SupplierDraft, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
+import type { Role } from '@/lib/permissions';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 
@@ -159,6 +161,35 @@ export function useMovements(itemId: number, since: Date, type?: MovementType) {
 export function useMembers() {
   const id = useBusinessId();
   return useQuery({ queryKey: [id, 'members'], queryFn: () => api<Member[]>(`/businesses/${id}/members`), enabled: id !== undefined });
+}
+
+export const useAddMember = (onSuccess: () => void) =>
+  useChange<{ email: string; role: Role }>((id, body) => api(`/businesses/${id}/members`, { method: 'POST', body }), onSuccess);
+
+export function useChangeRole(onSuccess: () => void) {
+  return useChange<{ userId: number; role: Role }>(async (id, { userId, role }) => {
+    await api(`/businesses/${id}/members/${userId}`, { method: 'PATCH', body: { role } });
+    // The phone keeps its own copy of your role, which decides what the app offers.
+    const { user, business, setBusiness } = useSession.getState();
+    if (business && userId === user?.id) await setBusiness({ ...business, myRole: role });
+  }, onSuccess);
+}
+
+export function useRemoveMember(onSuccess: () => void) {
+  const id = useBusinessId();
+  const client = useQueryClient();
+  const self = (userId: number) => userId === useSession.getState().user?.id;
+  return useMutation({
+    mutationFn: (userId: number) => api(`/businesses/${id}/members/${userId}`, { method: 'DELETE' }),
+    onSuccess: async (_, userId) => {
+      if (!self(userId)) return onSuccess();
+      // Nothing of this business may be asked for again.
+      client.removeQueries({ queryKey: ['businesses'] });
+      router.replace('/businesses');
+      await useSession.getState().setBusiness(null);
+    },
+    onSettled: (_, error, userId) => (error || !self(userId) ? client.invalidateQueries({ queryKey: [id] }) : undefined),
+  });
 }
 
 export function useStockChange(itemId: number) {

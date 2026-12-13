@@ -208,7 +208,8 @@
     "alerts": "Alerts",
     "history": "Sales history",
     "products": "Products",
-    "suppliers": "Suppliers"
+    "suppliers": "Suppliers",
+    "team": "Team"
   },
   "profile": {
     "title": "Profile",
@@ -311,5 +312,25 @@
     "save": "Save supplier",
     "delete": "Delete supplier",
     "deleteHint": "{{products}} will be unlinked. Products and stock stay."
+  },
+  "team": {
+    "title": "Team",
+    "add": "Add member",
+    "addConfirm": "Add",
+    "role": "Role",
+    "needsAccount": "The person must create their own account first.",
+    "noAccount": "No account uses this email.",
+    "already": "This person is already in the team.",
+    "saveRole": "Save role",
+    "remove": "Remove from business",
+    "removeAsk": "Remove {{name}}?",
+    "removeHint": "They will no longer see this business.",
+    "leaveAsk": "Leave {{business}}?",
+    "leaveHint": "You will no longer see this business.",
+    "removeConfirm": "Remove",
+    "demoteAsk": "Make yourself an employee?",
+    "demoteHint": "Only another manager can make you a manager again.",
+    "confirm": "Confirm",
+    "lastManager": "This is the only manager. Make someone else a manager first."
   }
 }

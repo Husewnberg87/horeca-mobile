@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { TextInputProps } from 'react-native';
 import { ApiError } from '@/api/client';
 import type { Supplier, SupplierDraft } from '@/api/types';
+import { isEmail } from '@/lib/email';
 import { leave } from '@/lib/leave';
 import { Button, Field, Sheet, Txt } from '@/ui';
 import { errorText } from './errorText';
@@ -34,7 +35,7 @@ export function SupplierForm({ supplier }: { supplier?: Supplier }) {
   const email = values.email.trim();
   const errors: Partial<Record<keyof SupplierDraft, string>> = {
     name: values.name.trim() ? undefined : t('menu.nameRequired'),
-    email: !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? undefined : t('suppliers.invalidEmail'),
+    email: !email || isEmail(email) ? undefined : t('suppliers.invalidEmail'),
   };
 
   const submit = () => {

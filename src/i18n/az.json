@@ -208,7 +208,8 @@
     "alerts": "Bildirişlər",
     "history": "Satış tarixçəsi",
     "products": "Məhsullar",
-    "suppliers": "Təchizatçılar"
+    "suppliers": "Təchizatçılar",
+    "team": "Komanda"
   },
   "profile": {
     "title": "Profil",
@@ -311,5 +312,25 @@
     "save": "Təchizatçını saxla",
     "delete": "Təchizatçını sil",
     "deleteHint": "{{products}} ayrılacaq. Məhsullar və anbar qalır."
+  },
+  "team": {
+    "title": "Komanda",
+    "add": "Üzv əlavə et",
+    "addConfirm": "Əlavə et",
+    "role": "Vəzifə",
+    "needsAccount": "Həmin şəxs əvvəlcə öz hesabını yaratmalıdır.",
+    "noAccount": "Bu e-poçtla hesab yoxdur.",
+    "already": "Bu şəxs artıq komandadadır.",
+    "saveRole": "Vəzifəni saxla",
+    "remove": "Biznesdən çıxar",
+    "removeAsk": "{{name}} çıxarılsın?",
+    "removeHint": "O, bu biznesi artıq görməyəcək.",
+    "leaveAsk": "{{business}} tərk edilsin?",
+    "leaveHint": "Siz bu biznesi artıq görməyəcəksiniz.",
+    "removeConfirm": "Çıxar",
+    "demoteAsk": "Özünüzü işçi edirsiniz?",
+    "demoteHint": "Sizi yenidən yalnız başqa bir menecer menecer edə bilər.",
+    "confirm": "Təsdiq et",
+    "lastManager": "Bu, yeganə menecerdir. Əvvəlcə başqasını menecer edin."
   }
 }
