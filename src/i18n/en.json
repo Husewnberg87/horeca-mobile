@@ -182,7 +182,8 @@
     "theme": "Theme",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "business": "Current business"
   },
   "errors": {
     "offline": "You are offline",

@@ -1,7 +1,9 @@
 // Starts the whole app for a screen test, with a fake server and a chosen login state.
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLocales } from 'expo-localization';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import type { Auth, Business } from '@/api/types';
+import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
 import { fetchMock, reply, streams } from './fakes';
 
@@ -53,6 +55,9 @@ export async function resetApp() {
   streams.length = 0;
   globalThis.fetch = fetchMock;
   await useSession.getState().signOut();
+  // Language and theme are kept on the phone; each test starts without a choice.
+  await AsyncStorage.clear();
+  usePrefs.setState({ ready: false, language: null, theme: 'system' });
   useSession.setState({ ready: false });
 }
 

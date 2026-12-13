@@ -179,10 +179,11 @@
   "profile": {
     "title": "Profil",
     "language": "Dil",
-    "theme": "Görünüş",
+    "theme": "Mövzu",
     "light": "İşıqlı",
-    "dark": "Tünd",
-    "system": "Sistem"
+    "dark": "Qaranlıq",
+    "system": "Sistem",
+    "business": "Cari biznes"
   },
   "errors": {
     "offline": "İnternet yoxdur",

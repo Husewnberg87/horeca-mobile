@@ -8,13 +8,13 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createQueryClient } from '@/api/queryClient';
 import i18n, { languageFor } from '@/i18n';
 import { useCart } from '@/store/cart';
+import { usePrefs } from '@/store/prefs';
 import { useSession } from '@/store/session';
-import { useColors } from '@/theme/useColors';
+import { useColors, useDark } from '@/theme/useColors';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -22,23 +22,26 @@ onlineManager.setEventListener((setOnline) => NetInfo.addEventListener((state) =
 
 export default function RootLayout() {
   const c = useColors();
-  const dark = useColorScheme() === 'dark';
+  const dark = useDark();
   const [queryClient] = useState(createQueryClient);
   const [fontsLoaded] = useFonts({ Fraunces_600SemiBold, NunitoSans_400Regular, NunitoSans_600SemiBold, NunitoSans_700Bold });
   const { ready, token, user, business, restore } = useSession();
-  const language = languageFor(useLocales()[0]?.languageCode);
+  const phoneLanguage = languageFor(useLocales()[0]?.languageCode);
+  const { ready: prefsReady, language: chosen, restore: restorePrefs } = usePrefs();
+  const language = chosen ?? phoneLanguage;
 
   useEffect(() => {
     void restore();
-  }, [restore]);
+    void restorePrefs();
+  }, [restore, restorePrefs]);
 
   useEffect(() => {
     void i18n.changeLanguage(language);
   }, [language]);
 
   useEffect(() => {
-    if (ready && fontsLoaded) void SplashScreen.hideAsync();
-  }, [ready, fontsLoaded]);
+    if (ready && prefsReady && fontsLoaded) void SplashScreen.hideAsync();
+  }, [ready, prefsReady, fontsLoaded]);
 
   // Cached server data belongs to the person who was logged in.
   useEffect(() => {
@@ -51,7 +54,7 @@ export default function RootLayout() {
     useCart.getState().ensureOwner(owner);
   }, [owner]);
 
-  if (!ready || !fontsLoaded) return null;
+  if (!ready || !prefsReady || !fontsLoaded) return null;
 
   const base = dark ? DarkTheme : DefaultTheme;
   return (
