@@ -64,19 +64,5 @@
                     "test":  "jest",
                     "test:backend":  "jest -c jest.backend.config.js"
                 },
-    "private":  true,
-    "jest":  {
-                 "preset":  "jest-expo",
-                 "moduleNameMapper":  {
-                                          "^@/(.*)$":  "\u003crootDir\u003e/src/$1"
-                                      },
-                 "setupFiles":  [
-                                    "\u003crootDir\u003e/test/setup.ts",
-                                    "\u003crootDir\u003e/test/setup.screens.ts"
-                                ],
-                 "testPathIgnorePatterns":  [
-                                                "/node_modules/",
-                                                "/test/backend/"
-                                            ]
-             }
+    "private":  true
 }

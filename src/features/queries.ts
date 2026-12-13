@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
-import type { InventoryItem, Page, Recipe, Sale, SaleRequest } from '@/api/types';
+import type { InventoryItem, Member, Movement, MovementType, Page, Recipe, Sale, SaleRequest, StockChange } from '@/api/types';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 
@@ -28,6 +28,38 @@ export function useRecordSale() {
     mutationFn: (body: SaleRequest) => api<Sale>(`/businesses/${id}/sales`, { method: 'POST', body }),
     onSuccess: () => useCart.getState().clear(),
     // Whatever happened, stock and menu may have changed. Waiting keeps the result screen up to date.
+    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+  });
+}
+
+export function useInventoryItem(itemId: number) {
+  const id = useBusinessId();
+  return useQuery({
+    queryKey: [id, 'inventory', itemId],
+    queryFn: () => api<InventoryItem>(`/businesses/${id}/inventory/${itemId}`),
+    enabled: id !== undefined,
+  });
+}
+
+const utcDate = (date: Date) => date.toISOString().slice(0, 10);
+
+export function useMovements(itemId: number, since: Date, type?: MovementType) {
+  const from = utcDate(since);
+  const filter = type ? `&type=${type}` : '';
+  return useList<Movement>(`movements:${itemId}:${from}:${type ?? ''}`, `/inventory/${itemId}/movements?size=100&from=${from}&to=${utcDate(new Date())}${filter}`);
+}
+
+export function useMembers() {
+  const id = useBusinessId();
+  return useQuery({ queryKey: [id, 'members'], queryFn: () => api<Member[]>(`/businesses/${id}/members`), enabled: id !== undefined });
+}
+
+export function useStockChange(itemId: number) {
+  const id = useBusinessId();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ kind, body }: StockChange) =>
+      api(`/businesses/${id}/inventory/${itemId}/${kind}`, { method: kind === 'threshold' ? 'PUT' : 'POST', body }),
     onSettled: () => client.invalidateQueries({ queryKey: [id] }),
   });
 }

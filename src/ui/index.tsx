@@ -34,22 +34,22 @@ const variants = StyleSheet.create({
   small: { fontFamily: fonts.regular, fontSize: 13 },
 });
 
-type ButtonProps = { title: string; onPress: () => void; kind?: 'primary' | 'secondary'; icon?: IconName; busy?: boolean };
+type ButtonProps = { title: string; onPress: () => void; kind?: 'primary' | 'secondary'; icon?: IconName; busy?: boolean; disabled?: boolean; label?: string };
 
-export function Button({ title, onPress, kind = 'primary', icon, busy = false }: ButtonProps) {
+export function Button({ title, onPress, kind = 'primary', icon, busy = false, disabled = false, label }: ButtonProps) {
   const c = useColors();
   const primary = kind === 'primary';
   const fg = primary ? c.onPrimary : c.text;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={title}
-      accessibilityState={{ disabled: busy, busy }}
-      disabled={busy}
+      accessibilityLabel={label ?? title}
+      accessibilityState={{ disabled: busy || disabled, busy }}
+      disabled={busy || disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: primary ? c.primary : c.card, borderColor: primary ? c.primary : c.border, opacity: pressed ? 0.8 : 1 },
+        { backgroundColor: primary ? c.primary : c.card, borderColor: primary ? c.primary : c.border, opacity: disabled ? 0.5 : pressed ? 0.8 : 1 },
       ]}>
       {busy ? (
         <ActivityIndicator color={fg} />
@@ -124,7 +124,7 @@ export function Screen({ children, header, footer, tabs }: { children: ReactNode
   );
 }
 
-export function Header({ title, fallback }: { title: string; fallback: '/welcome' | '/businesses' }) {
+export function Header({ title, fallback }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' }) {
   const c = useColors();
   const { t } = useTranslation();
   return (
@@ -142,17 +142,57 @@ export function Header({ title, fallback }: { title: string; fallback: '/welcome
   );
 }
 
+export function SearchField({ label, value, onChangeText }: { label: string; value: string; onChangeText: (text: string) => void }) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, borderRadius: 26, borderWidth: 1, borderColor: c.border, backgroundColor: c.card }}>
+      <Icon name="magnify" color={c.muted} />
+      <TextInput
+        accessibilityLabel={label}
+        placeholder={label}
+        placeholderTextColor={c.muted}
+        value={value}
+        onChangeText={onChangeText}
+        style={{ flex: 1, fontFamily: fonts.regular, fontSize: 15, color: c.text, paddingVertical: 12 }}
+      />
+    </View>
+  );
+}
+
+/** One choice out of a few. `name` replaces the label for screen readers when the label alone is unclear. */
+export function Chips<T extends string>({ value, onChange, options }: { value: T; onChange: (value: T) => void; options: { value: T; label: string; name?: string }[] }) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', gap: 8 }}>
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <Pressable
+            key={option.value}
+            accessibilityRole="button"
+            accessibilityLabel={option.name ?? option.label}
+            accessibilityState={{ selected }}
+            onPress={() => onChange(option.value)}
+            style={{ minHeight: 40, minWidth: 56, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center', borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.primary : c.card }}>
+            <Txt variant="label" color={selected ? 'onPrimary' : 'muted'}>{option.label}</Txt>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 /** A panel over the bottom of the screen. */
 export function Sheet({ children, onClose }: { children: ReactNode; onClose: () => void }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
   return (
     <Modal transparent animationType="slide" onRequestClose={onClose}>
-      <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: c.scrim }}>
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: c.scrim }}>
         <View style={{ maxHeight: '90%', backgroundColor: c.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: insets.bottom }}>
           <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>{children}</ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

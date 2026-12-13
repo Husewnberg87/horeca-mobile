@@ -24,3 +24,8 @@ export function dayKey(iso: string, now = new Date()): string {
   if (days === 1) return 'yesterday';
   return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
 }
+
+export function formatTime(iso: string): string {
+  const date = new Date(iso);
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}

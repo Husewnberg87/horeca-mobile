@@ -1,6 +1,7 @@
+import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 import { ApiError, mayHaveBeenRecorded } from '@/api/client';
 import type { Recipe, Sale } from '@/api/types';
 import { errorText } from '@/features/errorText';
@@ -8,9 +9,8 @@ import { useInventory, useRecipes, useRecordSale } from '@/features/queries';
 import { TopBar } from '@/features/TopBar';
 import { formatMoney, formatQuantity } from '@/lib/format';
 import { cartTotal, useCart, type CartLine } from '@/store/cart';
-import { fonts } from '@/theme';
 import { useColors } from '@/theme/useColors';
-import { Button, Field, Icon, Screen, Sheet, Txt, type IconName } from '@/ui';
+import { Button, Field, Icon, Screen, SearchField, Sheet, Txt, type IconName } from '@/ui';
 
 export default function Sell() {
   const c = useColors();
@@ -64,17 +64,7 @@ export default function Sell() {
             </View>
           )
         }>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, borderRadius: 26, borderWidth: 1, borderColor: c.border, backgroundColor: c.card }}>
-          <Icon name="magnify" color={c.muted} />
-          <TextInput
-            accessibilityLabel={t('sell.search')}
-            placeholder={t('sell.search')}
-            placeholderTextColor={c.muted}
-            value={search}
-            onChangeText={setSearch}
-            style={{ flex: 1, fontFamily: fonts.regular, fontSize: 15, color: c.text, paddingVertical: 12 }}
-          />
-        </View>
+        <SearchField label={t('sell.search')} value={search} onChangeText={setSearch} />
         {recipes.isPending && <ActivityIndicator color={c.primary} accessibilityLabel={t('common.loading')} />}
         {recipes.error && !recipes.data && (
           <>
@@ -213,10 +203,19 @@ function Failed({ error, onClose }: { error: Error; onClose: () => void }) {
         <>
           <Txt color="muted">{t('sell.failedHint')}</Txt>
           {shortages.map((s) => (
-            <View key={s.inventoryId} style={{ gap: 2 }}>
+            <View key={s.inventoryId} style={{ gap: 2, marginBottom: 6 }}>
               <Txt variant="strong">{s.productName}</Txt>
               <Txt variant="small" color="muted">{t('sell.requiredLine', { qty: formatQuantity(s.required, s.unit, i18n.language) })}</Txt>
               <Txt variant="small" color="outText">{t('sell.availableLine', { qty: formatQuantity(s.available, s.unit, i18n.language) })}</Txt>
+              <Button
+                title={t('home.stockIn')}
+                label={`${t('home.stockIn')}: ${s.productName}`}
+                kind="secondary"
+                onPress={() => {
+                  onClose();
+                  router.push({ pathname: '/stock-item/[id]', params: { id: s.inventoryId, action: 'in' } });
+                }}
+              />
             </View>
           ))}
         </>

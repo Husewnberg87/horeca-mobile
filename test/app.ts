@@ -15,8 +15,10 @@ type Answer = ReturnType<typeof reply> | Promise<ReturnType<typeof reply>>;
 export function server(routes: Record<string, (body: any) => Answer>) {
   fetchMock.mockImplementation(async (url: string, init: { method: string; body?: string }) => {
     const key = `${init.method} ${url.split('/api/v1')[1]}`;
-    if (!routes[key]) throw new Error(`No fake reply for ${key}`);
-    return routes[key](init.body ? JSON.parse(init.body) : undefined);
+    // A route without a query answers any query.
+    const route = routes[key] ?? routes[key.split('?')[0]];
+    if (!route) throw new Error(`No fake reply for ${key}`);
+    return route(init.body ? JSON.parse(init.body) : undefined);
   });
 }
 

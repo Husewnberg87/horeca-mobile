@@ -18,3 +18,12 @@ export interface Sale {
   items: { id: number; recipeName: string; quantity: number; lineTotal: number }[];
   deductions: { inventoryId: number; productName: string; deducted: number; unit: Unit }[];
 }
+export type MovementType = 'INITIAL_STOCK' | 'PURCHASE' | 'SALE' | 'MANUAL_ADJUSTMENT' | 'WASTE' | 'RETURN';
+export interface Movement {
+  id: number; movementType: MovementType; quantity: number; previousQuantity: number; newQuantity: number;
+  unit: Unit; note?: string; createdBy: number; createdAt: string;
+}
+export interface Member { userId: number; fullName: string }
+export type StockChange =
+  | { kind: 'stock-in' | 'stock-out'; body: { quantity: number; unit: Unit; movementType: MovementType; note?: string } }
+  | { kind: 'threshold'; body: { minimumStockThreshold: number; unit: Unit } };
