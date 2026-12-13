@@ -209,7 +209,8 @@
     "history": "Sales history",
     "products": "Products",
     "suppliers": "Suppliers",
-    "team": "Team"
+    "team": "Team",
+    "settings": "Business settings"
   },
   "profile": {
     "title": "Profile",
@@ -332,5 +333,21 @@
     "demoteHint": "Only another manager can make you a manager again.",
     "confirm": "Confirm",
     "lastManager": "This is the only manager. Make someone else a manager first."
+  },
+  "settings": {
+    "title": "Business settings",
+    "save": "Save changes"
+  },
+  "setup": {
+    "title": "Set up your business",
+    "count": "{{done}} of {{total}} done",
+    "products": "Add products",
+    "stock": "Track stock",
+    "recipe": "Create a recipe",
+    "team": "Invite your team",
+    "sale": "Record a sale",
+    "done": "done",
+    "todo": "to do",
+    "hide": "Hide"
   }
 }

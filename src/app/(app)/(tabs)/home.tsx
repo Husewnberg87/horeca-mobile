@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 import type { InventoryItem, TodaySale } from '@/api/types';
 import { errorText } from '@/features/errorText';
 import { useOverview, useTodaySales } from '@/features/queries';
+import { SetupChecklist } from '@/features/SetupChecklist';
 import { StatusPill } from '@/features/stockParts';
 import { TopBar } from '@/features/TopBar';
 import { formatMoney, formatQuantity, formatTime } from '@/lib/format';
@@ -29,6 +30,7 @@ function ManagerHome() {
   const sales = useTodaySales();
   return (
     <>
+      <SetupChecklist />
       <Part query={sales}>{sales.data && <SalesCard sales={sales.data} />}</Part>
       <View style={{ flexDirection: 'row', gap: 12 }}>
         <View style={{ flex: 1 }}>

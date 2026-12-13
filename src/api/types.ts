@@ -4,7 +4,7 @@ import type { Unit } from '@/lib/units';
 
 export interface User { id: number; email: string; fullName: string }
 export interface Auth { accessToken: string; user: User }
-export interface Business { id: number; name: string; myRole: Role }
+export interface Business { id: number; name: string; myRole: Role; description?: string | null }
 export interface Shortage { inventoryId: number; productName: string; required: number; available: number; unit: Unit }
 export interface Page<T> { content: T[] }
 export interface InventoryItem {

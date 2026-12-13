@@ -15,6 +15,7 @@ export default function More() {
       <Txt variant="title">{t('more.title')}</Txt>
       {/* Reports and the rest get a row when their screens exist. */}
       {manager && <Entry icon="account-group-outline" label={t('more.team')} onPress={() => router.push('/team')} />}
+      {manager && <Entry icon="store-cog-outline" label={t('more.settings')} onPress={() => router.push('/business-settings')} />}
       <Entry icon="truck-outline" label={t('more.suppliers')} onPress={() => router.push('/suppliers')} />
       <Entry icon="shape-outline" label={t('more.products')} onPress={() => router.push('/products')} />
       <Entry icon="account-outline" label={t('more.profile')} onPress={() => router.push('/profile')} />

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { api } from '@/api/client';
-import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Supplier, SupplierDraft, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
+import type { Alert, Business, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Supplier, SupplierDraft, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
 import type { Role } from '@/lib/permissions';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
@@ -11,18 +11,19 @@ function useBusinessId() {
   return useSession((s) => s.business?.id);
 }
 
-function useList<T>(name: string, path: string) {
+function useList<T>(name: string, path: string, subscribed = true) {
   const id = useBusinessId();
   return useQuery({
     queryKey: [id, name],
     queryFn: async () => (await api<Page<T>>(`/businesses/${id}${path}`)).content,
     enabled: id !== undefined,
+    subscribed,
   });
 }
 
 export const useRecipes = () => useList<Recipe>('recipes', '/recipes?activeOnly=true&size=200');
 /** The menu also shows archived recipes. */
-export const useAllRecipes = () => useList<Recipe>('allRecipes', '/recipes?size=200');
+export const useAllRecipes = (subscribed?: boolean) => useList<Recipe>('allRecipes', '/recipes?size=200', subscribed);
 
 export function useRecipe(recipeId: number | undefined) {
   const id = useBusinessId();
@@ -82,9 +83,9 @@ export function useUpdateRecipe() {
   });
 }
 
-export const useInventory = () => useList<InventoryItem>('inventory', '/inventory?size=200');
+export const useInventory = (subscribed?: boolean) => useList<InventoryItem>('inventory', '/inventory?size=200', subscribed);
 
-export const useProducts = () => useList<Product>('products', '/products?size=200');
+export const useProducts = (subscribed?: boolean) => useList<Product>('products', '/products?size=200', subscribed);
 
 /** The server keeps no list of categories, so they come from the products. */
 export const categoriesOf = (products: Product[] | undefined) =>
@@ -158,9 +159,9 @@ export function useMovements(itemId: number, since: Date, type?: MovementType) {
   return useList<Movement>(`movements:${itemId}:${from}:${type ?? ''}`, `/inventory/${itemId}/movements?size=100&from=${from}&to=${utcDate(new Date())}${filter}`);
 }
 
-export function useMembers() {
+export function useMembers(subscribed = true) {
   const id = useBusinessId();
-  return useQuery({ queryKey: [id, 'members'], queryFn: () => api<Member[]>(`/businesses/${id}/members`), enabled: id !== undefined });
+  return useQuery({ queryKey: [id, 'members'], queryFn: () => api<Member[]>(`/businesses/${id}/members`), enabled: id !== undefined, subscribed });
 }
 
 export const useAddMember = (onSuccess: () => void) =>
@@ -189,6 +190,33 @@ export function useRemoveMember(onSuccess: () => void) {
       await useSession.getState().setBusiness(null);
     },
     onSettled: (_, error, userId) => (error || !self(userId) ? client.invalidateQueries({ queryKey: [id] }) : undefined),
+  });
+}
+
+export function useBusiness() {
+  const id = useBusinessId();
+  return useQuery({ queryKey: [id, 'business'], queryFn: () => api<Business>(`/businesses/${id}`), enabled: id !== undefined });
+}
+
+export function useSaveBusiness(onSuccess: () => void) {
+  const client = useQueryClient();
+  return useChange<{ name: string; description?: string }>(async (id, body) => {
+    const saved = await api<Business>(`/businesses/${id}`, { method: 'PUT', body });
+    // The top bar and the list of businesses show the name too.
+    const { business, setBusiness } = useSession.getState();
+    if (business) await setBusiness({ ...business, name: saved.name });
+    client.removeQueries({ queryKey: ['businesses'] });
+  }, onSuccess);
+}
+
+/** Whether anything was ever sold. */
+export function useHasSales(subscribed = true) {
+  const id = useBusinessId();
+  return useQuery({
+    queryKey: [id, 'hasSales'],
+    queryFn: async () => (await api<Page<unknown>>(`/businesses/${id}/sales?size=1`)).content.length > 0,
+    enabled: id !== undefined,
+    subscribed,
   });
 }
 

@@ -209,7 +209,8 @@
     "history": "Satış tarixçəsi",
     "products": "Məhsullar",
     "suppliers": "Təchizatçılar",
-    "team": "Komanda"
+    "team": "Komanda",
+    "settings": "Biznes ayarları"
   },
   "profile": {
     "title": "Profil",
@@ -332,5 +333,21 @@
     "demoteHint": "Sizi yenidən yalnız başqa bir menecer menecer edə bilər.",
     "confirm": "Təsdiq et",
     "lastManager": "Bu, yeganə menecerdir. Əvvəlcə başqasını menecer edin."
+  },
+  "settings": {
+    "title": "Biznes ayarları",
+    "save": "Dəyişiklikləri saxla"
+  },
+  "setup": {
+    "title": "Biznesinizi qurun",
+    "count": "Hazırdır: {{done}}/{{total}}",
+    "products": "Məhsul əlavə edin",
+    "stock": "Anbarı izləyin",
+    "recipe": "Resept yaradın",
+    "team": "Komandanı dəvət edin",
+    "sale": "Satış qeyd edin",
+    "done": "hazırdır",
+    "todo": "edilməyib",
+    "hide": "Gizlət"
   }
 }

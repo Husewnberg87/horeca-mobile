@@ -11,6 +11,9 @@ type Prefs = {
   /** null follows the phone. */
   language: Language | null;
   theme: ThemeChoice;
+  /** Businesses whose setup checklist was hidden on this phone. */
+  hiddenSetup: number[];
+  hideSetup: (businessId: number) => Promise<void>;
   restore: () => Promise<void>;
   setLanguage: (language: Language) => Promise<void>;
   setTheme: (theme: ThemeChoice) => Promise<void>;
@@ -19,17 +22,22 @@ type Prefs = {
 // Kept with the phone, not the account, so logging out leaves them alone.
 export const usePrefs = create<Prefs>((set, get) => {
   const persist = () => {
-    const { language, theme } = get();
-    return AsyncStorage.setItem(PREFS, JSON.stringify({ language, theme }));
+    const { language, theme, hiddenSetup } = get();
+    return AsyncStorage.setItem(PREFS, JSON.stringify({ language, theme, hiddenSetup }));
   };
   return {
     ready: false,
     language: null,
     theme: 'system',
+    hiddenSetup: [],
+    hideSetup: async (businessId) => {
+      set({ hiddenSetup: [...get().hiddenSetup, businessId] });
+      await persist();
+    },
     restore: async () => {
       try {
         const saved = JSON.parse((await AsyncStorage.getItem(PREFS)) ?? '{}');
-        set({ language: saved.language ?? null, theme: saved.theme ?? 'system' });
+        set({ language: saved.language ?? null, theme: saved.theme ?? 'system', hiddenSetup: saved.hiddenSetup ?? [] });
       } finally {
         set({ ready: true });
       }

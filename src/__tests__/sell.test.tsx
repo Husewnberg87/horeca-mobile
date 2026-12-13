@@ -68,7 +68,7 @@ async function order() {
 }
 
 const salesSent = () => requests().filter((r) => r === 'POST /businesses/3/sales').length;
-const recipeLoads = () => requests().filter((r) => r.startsWith('GET /businesses/3/recipes')).length;
+const recipeLoads = () => requests().filter((r) => r.startsWith('GET /businesses/3/recipes?activeOnly=true')).length;
 
 describe('The menu', () => {
   test('62. Sell lists the active recipes with their prices', async () => {
