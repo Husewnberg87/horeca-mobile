@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
-import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
+import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Product, ProductDraft, TrackingRequest, Supplier, SupplierDraft, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 
@@ -110,6 +110,23 @@ export const useDeleteProduct = (onSuccess: () => void) =>
 
 export const useStartTracking = (onSuccess: () => void) =>
   useChange<TrackingRequest>((id, body) => api(`/businesses/${id}/inventory`, { method: 'POST', body }), onSuccess);
+
+export const useSuppliers = () => useList<Supplier>('suppliers', '/suppliers?size=200');
+
+export const useSaveSupplier = (supplierId: number | undefined, onSuccess: () => void) =>
+  useChange<SupplierDraft>(
+    (id, body) => api(`/businesses/${id}/suppliers${supplierId === undefined ? '' : `/${supplierId}`}`, { method: supplierId === undefined ? 'POST' : 'PUT', body }),
+    onSuccess,
+  );
+
+export const useDeleteSupplier = (onSuccess: () => void) =>
+  useChange<number>((id, supplierId) => api(`/businesses/${id}/suppliers/${supplierId}`, { method: 'DELETE' }), onSuccess);
+
+export const useSupplierLink = (supplierId: number) =>
+  useChange<{ productId: number; linked: boolean }>(
+    (id, { productId, linked }) => api(`/businesses/${id}/suppliers/${supplierId}/products/${productId}`, { method: linked ? 'PUT' : 'DELETE' }),
+    () => {},
+  );
 
 export function useRecordSale() {
   const id = useBusinessId();

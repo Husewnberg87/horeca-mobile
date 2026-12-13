@@ -207,7 +207,8 @@
     "profile": "Profile",
     "alerts": "Alerts",
     "history": "Sales history",
-    "products": "Products"
+    "products": "Products",
+    "suppliers": "Suppliers"
   },
   "profile": {
     "title": "Profile",
@@ -281,5 +282,34 @@
     "none": "Every product is already tracked.",
     "productRequired": "Choose a product",
     "already": "This product is already tracked"
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "search": "Search suppliers...",
+    "new": "New supplier",
+    "editTitle": "Edit supplier",
+    "empty": "No suppliers yet.",
+    "oneProduct": "{{n}} product",
+    "products": "{{n}} products",
+    "contact": "Contact: {{name}}",
+    "contactPerson": "Contact person",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "notes": "Notes",
+    "call": "Call",
+    "write": "Email",
+    "cannotOpen": "This phone has no app that can open it.",
+    "linked": "Linked products",
+    "noLinks": "No products linked.",
+    "link": "Link product",
+    "linkConfirm": "Link",
+    "unlink": "Unlink",
+    "allLinked": "Every product is already linked.",
+    "invalidEmail": "Enter a valid email",
+    "nameUsed": "A supplier with this name already exists",
+    "save": "Save supplier",
+    "delete": "Delete supplier",
+    "deleteHint": "{{products}} will be unlinked. Products and stock stay."
   }
 }

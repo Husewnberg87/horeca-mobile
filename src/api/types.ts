@@ -18,6 +18,8 @@ export interface RecipeDraft { name: string; description?: string; sellingPrice:
 export interface Product { id: number; name: string; description?: string | null; category?: string | null; baseUnit: Unit }
 export type ProductDraft = Omit<Product, 'id'>;
 export interface TrackingRequest { productId: number; initialQuantity: number; minimumStockThreshold: number; unit: Unit }
+export interface Supplier extends SupplierDraft { id: number; products: { id: number; name: string }[] }
+export interface SupplierDraft { name: string; contactPerson?: string | null; phone?: string | null; email?: string | null; address?: string | null; notes?: string | null }
 export interface SaleRequest { items: { recipeId: number; quantity: number }[]; note?: string }
 export interface Sale {
   id: number; totalAmount: number; createdAt: string;

@@ -124,7 +124,7 @@ export function Screen({ children, header, footer, tabs }: { children: ReactNode
   );
 }
 
-export function Header({ title, fallback, right }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' | '/home' | '/menu' | '/more' | '/products'; right?: ReactNode }) {
+export function Header({ title, fallback, right }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' | '/home' | '/menu' | '/more' | '/products' | '/suppliers'; right?: ReactNode }) {
   const c = useColors();
   const { t } = useTranslation();
   return (

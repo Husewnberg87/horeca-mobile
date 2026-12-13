@@ -1,11 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import type { InventoryItem, Product } from '@/api/types';
 import { errorText } from '@/features/errorText';
 import { ProductGate } from '@/features/ProductGate';
-import { useDeleteProduct, useProducts } from '@/features/queries';
+import { useDeleteProduct, useProducts, useSuppliers } from '@/features/queries';
 import { StatusPill } from '@/features/stockParts';
 import { formatQuantity } from '@/lib/format';
 import { leave } from '@/lib/leave';
@@ -61,6 +61,7 @@ function Details({ product, stock }: { product: Product; stock?: InventoryItem }
           <Button title={t('tracking.start')} onPress={() => router.push({ pathname: '/start-tracking', params: { productId: product.id } })} />
         )}
       </Card>
+      <SuppliersOf productId={product.id} />
       {manager && (
         <>
           <Button title={t('products.edit')} icon="pencil-outline" onPress={() => router.push({ pathname: '/product-form/[id]', params: { id: product.id } })} />
@@ -86,6 +87,29 @@ function Details({ product, stock }: { product: Product; stock?: InventoryItem }
           )}
         </Sheet>
       )}
+    </>
+  );
+}
+
+function SuppliersOf({ productId }: { productId: number }) {
+  const { t } = useTranslation();
+  const theirs = useSuppliers().data?.filter((s) => s.products.some((p) => p.id === productId));
+  if (!theirs?.length) return null;
+  return (
+    <>
+      <Txt variant="heading">{t('suppliers.title')}</Txt>
+      {theirs.map((s) => (
+        <Pressable
+          key={s.id}
+          accessibilityRole="button"
+          accessibilityLabel={[s.name, s.contactPerson].filter(Boolean).join(', ')}
+          onPress={() => router.push({ pathname: '/supplier/[id]', params: { id: s.id } })}>
+          <Card>
+            <Txt variant="strong">{s.name}</Txt>
+            {!!s.contactPerson && <Txt variant="small" color="muted">{s.contactPerson}</Txt>}
+          </Card>
+        </Pressable>
+      ))}
     </>
   );
 }

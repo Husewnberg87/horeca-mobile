@@ -207,7 +207,8 @@
     "profile": "Profil",
     "alerts": "Bildirişlər",
     "history": "Satış tarixçəsi",
-    "products": "Məhsullar"
+    "products": "Məhsullar",
+    "suppliers": "Təchizatçılar"
   },
   "profile": {
     "title": "Profil",
@@ -281,5 +282,34 @@
     "none": "Bütün məhsullar artıq izlənir.",
     "productRequired": "Məhsul seçin",
     "already": "Bu məhsul artıq izlənir"
+  },
+  "suppliers": {
+    "title": "Təchizatçılar",
+    "search": "Təchizatçı axtar...",
+    "new": "Yeni təchizatçı",
+    "editTitle": "Təchizatçıya düzəliş",
+    "empty": "Hələ təchizatçı yoxdur.",
+    "oneProduct": "{{n}} məhsul",
+    "products": "{{n}} məhsul",
+    "contact": "Əlaqədar şəxs: {{name}}",
+    "contactPerson": "Əlaqədar şəxs",
+    "phone": "Telefon",
+    "email": "E-poçt",
+    "address": "Ünvan",
+    "notes": "Qeydlər",
+    "call": "Zəng et",
+    "write": "Məktub yaz",
+    "cannotOpen": "Bu telefonda onu açan tətbiq yoxdur.",
+    "linked": "Bağlı məhsullar",
+    "noLinks": "Bağlı məhsul yoxdur.",
+    "link": "Məhsul bağla",
+    "linkConfirm": "Bağla",
+    "unlink": "Ayır",
+    "allLinked": "Bütün məhsullar artıq bağlıdır.",
+    "invalidEmail": "Düzgün e-poçt yazın",
+    "nameUsed": "Bu adda təchizatçı artıq var",
+    "save": "Təchizatçını saxla",
+    "delete": "Təchizatçını sil",
+    "deleteHint": "{{products}} ayrılacaq. Məhsullar və anbar qalır."
   }
 }

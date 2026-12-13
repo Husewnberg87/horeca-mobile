@@ -17,6 +17,7 @@ const EMPTY: [string, unknown][] = [
   ['/notifications/unread-count', { unread: 0 }],
   ['/reports/inventory-overview', { totalItems: 0, inStock: 0, lowStock: 0, outOfStock: 0, items: [] }],
   ['/sales', { content: [], totalPages: 0 }],
+  ['/suppliers', { content: [] }],
 ];
 
 /** Fake server: keys look like "POST /auth/login". */
