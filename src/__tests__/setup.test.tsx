@@ -143,6 +143,25 @@ describe('Setup checklist', () => {
     expect(screen.getByText('2 of 5 done')).toBeOnTheScreen();
   });
 
+  test('230b. a step finished elsewhere is ticked when you come back to Home', async () => {
+    routes({
+      'POST /businesses/3/products': (body) => {
+        have = { ...have, products: [{ ...body, id: 1 }] };
+        return reply(201, have.products[0]);
+      },
+    });
+    await openApp({ business: cafe });
+    await press('Add products, to do');
+    await press('New product');
+    await type('Name', 'Tea');
+    await press('g');
+    await press('Save product');
+    await button('Tea, g');
+    await press('Back');
+    expect(await button('Add products, done')).toBeOnTheScreen();
+    expect(screen.getByText('1 of 5 done')).toBeOnTheScreen();
+  });
+
   test.each([
     ['Add products', '/products'],
     ['Track stock', '/start-tracking'],
