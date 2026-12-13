@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -55,6 +56,7 @@ export default function Profile() {
         <Icon name="chevron-right" color={c.muted} />
       </Pressable>
       <Button title={t('auth.logout')} kind="secondary" icon="logout" onPress={() => void signOut()} />
+      <Txt variant="small" color="muted" style={{ textAlign: 'center' }}>{t('profile.version', { version: Constants.expoConfig?.version })}</Txt>
     </Screen>
   );
 }

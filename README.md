@@ -24,6 +24,16 @@ On an Android 17 emulator, Expo Go cannot reach that address without the local n
 
 `npm run test:backend` talks to the real backend (start it first). It leaves test accounts and data in your local database.
 
+## End-to-end tests
+
+They drive the app on an emulator against the real backend. With both running, the demo accounts created
+(`node scripts/seed.mjs`) and `npx expo start` in another terminal:
+
+```powershell
+$env:E2E_EXPO_GO="1"; node --test --test-concurrency=1 test/e2e/journeys.mjs
+```
+
+They keep their data in a business called "Test run".
 ## Layout
 
 | Path | Contents |
