@@ -11,7 +11,10 @@ export interface InventoryItem {
   id: number; productName: string; currentQuantity: number; minimumStockThreshold: number;
   unit: Unit; status: 'IN_STOCK' | 'LOW_STOCK' | 'OUT_OF_STOCK';
 }
-export interface Recipe { id: number; name: string; sellingPrice?: number; ingredients: { inventoryId: number }[] }
+/** `id` is missing on an ingredient that has not been saved yet. */
+export interface Ingredient { id?: number; inventoryId: number; productName: string; quantity: number; unit: Unit }
+export interface Recipe { id: number; name: string; description?: string; sellingPrice?: number; active: boolean; ingredients: Ingredient[] }
+export interface RecipeDraft { name: string; description?: string; sellingPrice: number; ingredients: Ingredient[] }
 export interface SaleRequest { items: { recipeId: number; quantity: number }[]; note?: string }
 export interface Sale {
   id: number; totalAmount: number; createdAt: string;

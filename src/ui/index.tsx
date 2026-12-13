@@ -124,7 +124,7 @@ export function Screen({ children, header, footer, tabs }: { children: ReactNode
   );
 }
 
-export function Header({ title, fallback, right }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' | '/home' | '/more'; right?: ReactNode }) {
+export function Header({ title, fallback, right }: { title: string; fallback: '/welcome' | '/businesses' | '/stock' | '/home' | '/menu' | '/more'; right?: ReactNode }) {
   const c = useColors();
   const { t } = useTranslation();
   return (
@@ -187,11 +187,12 @@ export function Chips<T extends string>({ value, onChange, options }: { value: T
 export function Sheet({ children, onClose }: { children: ReactNode; onClose: () => void }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  // With the keyboard open, Android counts it into the bottom inset, though the panel already moves above it.
   return (
     <Modal transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: c.scrim }}>
-        <View style={{ maxHeight: '90%', backgroundColor: c.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: insets.bottom }}>
-          <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>{children}</ScrollView>
+        <View style={{ maxHeight: '90%', backgroundColor: c.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: Math.min(insets.bottom, 48) }}>
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }}>{children}</ScrollView>
         </View>
       </KeyboardAvoidingView>
     </Modal>

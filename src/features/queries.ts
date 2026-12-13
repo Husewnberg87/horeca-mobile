@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
-import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Recipe, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
+import type { Alert, InventoryItem, Member, Movement, MovementType, Page, Recipe, RecipeDraft, Sale, SaleRequest, StockChange, Overview, TodaySale } from '@/api/types';
 import { useCart } from '@/store/cart';
 import { useSession } from '@/store/session';
 
@@ -19,6 +19,67 @@ function useList<T>(name: string, path: string) {
 }
 
 export const useRecipes = () => useList<Recipe>('recipes', '/recipes?activeOnly=true&size=200');
+/** The menu also shows archived recipes. */
+export const useAllRecipes = () => useList<Recipe>('allRecipes', '/recipes?size=200');
+
+export function useRecipe(recipeId: number | undefined) {
+  const id = useBusinessId();
+  return useQuery({
+    queryKey: [id, 'recipe', recipeId],
+    queryFn: () => api<Recipe>(`/businesses/${id}/recipes/${recipeId}`),
+    enabled: id !== undefined && recipeId !== undefined,
+  });
+}
+
+const details = ({ name, description, sellingPrice }: Recipe | RecipeDraft) => ({ name, description, sellingPrice });
+const amounts = ({ inventoryId, quantity, unit }: RecipeDraft['ingredients'][number]) => ({ inventoryId, quantity, unit });
+
+/** Some requests of an edit went through and a later one did not. */
+export class PartlySaved extends Error {}
+
+/** The server takes a new recipe in one request, but a change one ingredient at a time. */
+export function useSaveRecipe(recipe?: Recipe) {
+  const id = useBusinessId();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (draft: RecipeDraft) => {
+      const all = `/businesses/${id}/recipes`;
+      if (!recipe) {
+        await api(all, { method: 'POST', body: { ...details(draft), ingredients: draft.ingredients.map(amounts) } });
+        return;
+      }
+      const one = `${all}/${recipe.id}`;
+      await api(one, { method: 'PUT', body: { ...details(draft), active: recipe.active } });
+      try {
+        // Added first and removed last, so the recipe is never left empty on the way.
+        for (const next of draft.ingredients) {
+          const before = recipe.ingredients.find((i) => i.inventoryId === next.inventoryId);
+          if (!before) await api(`${one}/ingredients`, { method: 'POST', body: amounts(next) });
+          else if (before.quantity !== next.quantity || before.unit !== next.unit) {
+            await api(`${one}/ingredients/${before.id}`, { method: 'PUT', body: { quantity: next.quantity, unit: next.unit } });
+          }
+        }
+        for (const old of recipe.ingredients) {
+          if (!draft.ingredients.some((i) => i.inventoryId === old.inventoryId)) await api(`${one}/ingredients/${old.id}`, { method: 'DELETE' });
+        }
+      } catch {
+        throw new PartlySaved();
+      }
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+  });
+}
+
+/** Details only; this is also how a recipe is archived and restored. */
+export function useUpdateRecipe() {
+  const id = useBusinessId();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (recipe: Recipe) => api(`/businesses/${id}/recipes/${recipe.id}`, { method: 'PUT', body: { ...details(recipe), active: recipe.active } }),
+    onSettled: () => client.invalidateQueries({ queryKey: [id] }),
+  });
+}
+
 export const useInventory = () => useList<InventoryItem>('inventory', '/inventory?size=200');
 
 export function useRecordSale() {
