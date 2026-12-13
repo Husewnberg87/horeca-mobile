@@ -30,7 +30,7 @@ export function TopBar() {
         style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center', borderColor: c.border, backgroundColor: c.card }}>
         <Icon name="bell-outline" />
         {unread > 0 && (
-          <View style={{ position: 'absolute', top: -4, right: -4, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent }}>
+          <View style={{ position: 'absolute', top: -4, right: -4, minWidth: 20, minHeight: 20, borderRadius: 999, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent }}>
             <Txt variant="label">{unread > 99 ? '99+' : unread}</Txt>
           </View>
         )}

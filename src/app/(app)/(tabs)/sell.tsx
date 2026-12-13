@@ -114,7 +114,7 @@ function Tile({ recipe, out, count, onPress }: { recipe: Recipe; out: boolean; c
           <Icon name="coffee-outline" color={out ? c.muted : c.primary} />
         </View>
         {!out && !!count && (
-          <View style={{ minWidth: 26, height: 26, paddingHorizontal: 4, borderRadius: 13, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ minWidth: 26, minHeight: 26, paddingHorizontal: 6, borderRadius: 999, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
             <Txt variant="label" color="onPrimary">{count}</Txt>
           </View>
         )}
