@@ -145,8 +145,14 @@ async function openLoggedOut() {
   // Clearing Expo Go would lose its own setup, so whoever is logged in logs out instead.
   const open = () => adb('shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', 'exp://127.0.0.1:8081', APP);
   const arrived = says(/^(Log in|Home(, tab.*)?|Choose business)$/);
-  open();
-  // The first launch sometimes stays on Expo Go's own screen, so the address is opened again.
+  // Expo Go's own start screen and the phone's launcher both have a "Home" label, so wait until the app itself
+  // is in front. The first launch sometimes stays on Expo Go's own screen, so the address is opened again.
+  const inFront = () => /mCurrentFocus.*ExperienceActivity/.test(adb('shell', 'dumpsys', 'window'));
+  for (let attempt = 0; attempt < 3 && !inFront(); attempt++) {
+    open();
+    for (let i = 0; i < 30 && !inFront(); i++) await sleep(1000);
+  }
+  // Still opened once more in case it only arrived after the last wait.
   await find(arrived, 'the app', 30).catch(open);
   const now = await find(arrived, 'the app', 60);
   if (now.text === 'Log in' || now.label === 'Log in') return;

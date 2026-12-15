@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import type { InventoryItem, Movement, MovementType } from '@/api/types';
 import { errorText } from '@/features/errorText';
+import { Insights } from '@/features/Insights';
 import { useInventoryItem, useMembers, useMovements } from '@/features/queries';
 import { LevelBar, StatusPill } from '@/features/stockParts';
 import { StockSheet, type StockMode } from '@/features/StockSheet';
@@ -42,6 +43,7 @@ export default function StockItem() {
             <Button title={t('home.logWaste')} icon="trash-can-outline" kind="secondary" onPress={() => setMode('waste')} />
             {canDo(role, 'adjustStock') && <Button title={t('stock.adjust')} icon="tune" kind="secondary" onPress={() => setMode('adjust')} />}
             {canDo(role, 'changeMinimum') && <Button title={t('stock.setMinimum')} icon="arrow-collapse-down" kind="secondary" onPress={() => setMode('minimum')} />}
+            <Insights item={data} />
             <History item={data} />
           </>
         )}
@@ -77,7 +79,7 @@ function History({ item }: { item: InventoryItem }) {
   const { t } = useTranslation();
   const [days, setDays] = useState<'1' | '7' | '30'>('30');
   const [type, setType] = useState<MovementType | 'all'>('all');
-  // The server filters by UTC date, so the phone's own day is applied again here.
+  // The server filters by whole days, so the start is applied again here.
   const start = new Date();
   start.setHours(0, 0, 0, 0);
   start.setDate(start.getDate() - (Number(days) - 1));

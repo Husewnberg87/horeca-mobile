@@ -6,13 +6,19 @@ module.exports = ({ config }) => {
   const { env } = process;
   if (env.NODE_ENV !== 'production') return config;
 
-  const url = env.EXPO_PUBLIC_API_URL;
-  const allowHttp = env.ALLOW_HTTP === '1';
-  if (!url) throw new Error('Set EXPO_PUBLIC_API_URL to the address of the server before making a release build.');
-  if (url.startsWith('https://')) return config;
-  // For a demo against a computer on the same network. Phones block plain HTTP unless the app asks for it.
-  if (allowHttp && url.startsWith('http://')) {
-    return { ...config, plugins: [...config.plugins, ['expo-build-properties', { android: { usesCleartextTraffic: true } }]] };
+  if (!env.EXPO_PUBLIC_API_URL) throw new Error('Set EXPO_PUBLIC_API_URL to the address of the server before making a release build.');
+
+  let plain = false;
+  // The AI address may be left out; then the app has no forecasts.
+  for (const name of ['EXPO_PUBLIC_API_URL', 'EXPO_PUBLIC_AI_URL']) {
+    const url = env[name];
+    if (!url || url.startsWith('https://')) continue;
+    // For a demo against a computer on the same network. Phones block plain HTTP unless the app asks for it.
+    if (env.ALLOW_HTTP !== '1' || !url.startsWith('http://')) {
+      throw new Error(`${name} must start with https:// (or set ALLOW_HTTP=1 for a demo build over plain HTTP).`);
+    }
+    plain = true;
   }
-  throw new Error('EXPO_PUBLIC_API_URL must start with https:// (or set ALLOW_HTTP=1 for a demo build over plain HTTP).');
+  if (!plain) return config;
+  return { ...config, plugins: [...config.plugins, ['expo-build-properties', { android: { usesCleartextTraffic: true } }]] };
 };

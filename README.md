@@ -18,6 +18,28 @@ On an Android 17 emulator, Expo Go cannot reach that address without the local n
 1. `adb reverse tcp:8080 tcp:8080`
 2. Put `EXPO_PUBLIC_API_URL=http://localhost:8080/api/v1` in `.env.local`, then restart with `npx expo start --clear`.
 
+## Forecasts (AI service)
+
+The stock item screen can show a forecast from a second server,
+[inventory-intelligence](https://github.com/leman2307/inventory-intelligence) (branch
+`feature/live-inventory-intelligence`). Without `EXPO_PUBLIC_AI_URL` the app has no forecasts and works as before.
+
+With the backend running, in a copy of that repository:
+
+```powershell
+docker build -t horeca-ai .
+```
+
+```powershell
+docker run -d --name horeca-ai -p 127.0.0.1:8000:8000 -e ERP_BASE_URL=http://host.docker.internal:8080 horeca-ai
+```
+
+Then add `EXPO_PUBLIC_AI_URL=http://localhost:8000` to `.env.local`, run `adb reverse tcp:8000 tcp:8000` and restart
+with `npx expo start --clear`.
+
+A forecast needs at least 7 days of history. For sample history, start the backend with
+`SAMPLE_DATA_ENABLED=true` and see its README; it only works on a new business that has stock and recipes.
+
 ## Checks
 
 `npm run typecheck`, `npm run lint`, `npm test`
