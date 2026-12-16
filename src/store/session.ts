@@ -1,9 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as SecureStore from 'expo-secure-store';
 import { create } from 'zustand';
 import type { Auth, Business, User } from '@/api/types';
+import { tokens } from './tokens';
 
-const TOKEN = 'horeca.token';
 const SESSION = 'horeca.session';
 
 type Session = {
@@ -32,7 +31,7 @@ export const useSession = create<Session>((set, get) => {
     expired: false,
     restore: async () => {
       try {
-        const token = await SecureStore.getItemAsync(TOKEN);
+        const token = await tokens.get();
         const saved = JSON.parse((await AsyncStorage.getItem(SESSION)) ?? '{}');
         set({ token, user: saved.user ?? null, business: saved.business ?? null });
       } finally {
@@ -40,7 +39,7 @@ export const useSession = create<Session>((set, get) => {
       }
     },
     signIn: async (auth) => {
-      await SecureStore.setItemAsync(TOKEN, auth.accessToken);
+      await tokens.set(auth.accessToken);
       // A different person on the same phone starts without the previous business.
       const business = get().user?.id === auth.user.id ? get().business : null;
       set({ token: auth.accessToken, user: auth.user, business, expired: false });
@@ -48,13 +47,13 @@ export const useSession = create<Session>((set, get) => {
     },
     signOut: async () => {
       set({ token: null, user: null, business: null, expired: false });
-      await SecureStore.deleteItemAsync(TOKEN);
+      await tokens.remove();
       await AsyncStorage.removeItem(SESSION);
     },
     // Keeps the user and business, so work continues after logging in again.
     expire: async () => {
       set({ token: null, expired: true });
-      await SecureStore.deleteItemAsync(TOKEN);
+      await tokens.remove();
     },
     setBusiness: async (business) => {
       set({ business });

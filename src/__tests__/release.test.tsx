@@ -53,6 +53,12 @@ describe('270. a release build needs a safe server address', () => {
     expect(cleartext(configFor({ ...release, EXPO_PUBLIC_API_URL: 'https://api.example.test/api/v1' }))).toBe(false);
   });
 
+  test('the web build may use addresses on its own server, a phone build may not', () => {
+    const own = { ...release, EXPO_PUBLIC_API_URL: '/proxy/api/v1', EXPO_PUBLIC_AI_URL: '/proxy/ai' };
+    expect(() => configFor({ ...own, WEB_BUILD: '1' })).not.toThrow();
+    expect(() => configFor(own)).toThrow('must start with https://');
+  });
+
   test('development needs no address', () => {
     expect(() => configFor({ NODE_ENV: 'development' })).not.toThrow();
   });

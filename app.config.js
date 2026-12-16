@@ -13,6 +13,8 @@ module.exports = ({ config }) => {
   for (const name of ['EXPO_PUBLIC_API_URL', 'EXPO_PUBLIC_AI_URL']) {
     const url = env[name];
     if (!url || url.startsWith('https://')) continue;
+    // The web version asks its own server, which passes the request on (src/api/relay.ts).
+    if (env.WEB_BUILD === '1' && url.startsWith('/')) continue;
     // For a demo against a computer on the same network. Phones block plain HTTP unless the app asks for it.
     if (env.ALLOW_HTTP !== '1' || !url.startsWith('http://')) {
       throw new Error(`${name} must start with https:// (or set ALLOW_HTTP=1 for a demo build over plain HTTP).`);
