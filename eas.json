@@ -1,0 +1,14 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "local" },
+  "build": {
+    "apk": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "NODE_ENV": "production",
+        "EXPO_PUBLIC_API_URL": "https://horeca-backend-yr4k.onrender.com/api/v1",
+        "EXPO_PUBLIC_AI_URL": "https://horeca-ai-6m2y.onrender.com"
+      }
+    }
+  }
+}

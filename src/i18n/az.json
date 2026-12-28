@@ -380,5 +380,23 @@
     "more": "Daha çox göstər",
     "nothingOut": "Heç nə bitməyib.",
     "minimum": "minimum {{qty}}"
+  },
+  "insights": {
+    "title": "Proqnoz",
+    "loading": "Proqnoz hazırlanır",
+    "unavailable": "Proqnoz hazırda əlçatan deyil.",
+    "offline": "Proqnoz üçün internet bağlantısı lazımdır.",
+    "stale": "Oflaynsınız. Bu proqnoz köhnəlmiş ola bilər.",
+    "learning": "Hələ öyrənir: hazırda {{days}} günlük tarixçə var. Proqnoz üçün ən azı 7 gün lazımdır.",
+    "empty": "Hazırda stokda yoxdur",
+    "lasts": "Təxminən {{days}} günə çatar",
+    "lastsLonger": "{{days}} gündən çox çatar",
+    "noUse": "Növbəti {{days}} gündə istifadə gözlənilmir",
+    "unusual": "Son tam gündə qeyri-adi yüksək istifadə",
+    "unusualBy": "Son tam gündə qeyri-adi yüksək istifadə: normadan {{percent}}% çox",
+    "buy": "Tövsiyə olunan alış: {{qty}}",
+    "buyNothing": "Alışa ehtiyac yoxdur",
+    "basedOn": "{{days}} günlük tarixçəyə əsasən",
+    "expected": "Gözlənilən istifadə"
   }
 }

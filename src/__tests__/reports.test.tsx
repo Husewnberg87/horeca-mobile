@@ -17,10 +17,13 @@ const at = (hour: number, days = 0) => {
 const dayName = (date: Date) =>
   `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getDay()]} ${date.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][date.getMonth()]}`;
 const localDay = (days: number) => dayName(new Date(at(12, days)));
-/** The server's days are UTC ones. */
-const utcDate = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+/** The server's days are the café's own, which the phone shares. */
+const isoDay = (days: number) => {
+  const date = new Date(at(12, days));
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+};
 const serverDay = (days: number) => {
-  const [y, m, d] = utcDate(days).split('-').map(Number);
+  const [y, m, d] = isoDay(days).split('-').map(Number);
   return dayName(new Date(y, m - 1, d));
 };
 
@@ -60,7 +63,7 @@ function business(routes: Routes = {}, id = 3) {
       { inventoryId: 11, productName: 'Whole milk', unit: 'L', totalConsumed: 48.4 },
       { inventoryId: 10, productName: 'Coffee beans', unit: 'g', totalConsumed: 2940 },
     ]),
-    [`${b}/reports/consumption/10`]: () => reply(200, { unit: 'g', totalConsumed: 700, daily: [{ date: utcDate(0), consumed: 540 }, { date: utcDate(2), consumed: 160 }] }),
+    [`${b}/reports/consumption/10`]: () => reply(200, { unit: 'g', totalConsumed: 700, daily: [{ date: isoDay(0), consumed: 540 }, { date: isoDay(2), consumed: 160 }] }),
     [`${b}/reports/consumption/14`]: () => reply(200, { unit: 'ml', totalConsumed: 0, daily: [] }),
     [`${b}/reports/stock-movements`]: () => page([movement(1, 'Coffee beans', 'SALE', 936, 900)]),
     [`${b}/reports/out-of-stock`]: () => reply(200, syrup.currentQuantity === 0 ? [syrup] : []),
@@ -120,9 +123,9 @@ describe('Ingredients', () => {
     await open('Most consumed');
     expect(await screen.findByLabelText('1. Whole milk, 48.4 L')).toBeOnTheScreen();
     expect(screen.getByLabelText('2. Coffee beans, 2,940 g')).toBeOnTheScreen();
-    expect(asked('most-consumed')).toContain(`from=${utcDate(6)}&to=${utcDate(0)}`);
+    expect(asked('most-consumed')).toContain(`from=${isoDay(6)}&to=${isoDay(0)}`);
     await press('30 days');
-    await waitFor(() => expect(asked('most-consumed')).toContain(`from=${utcDate(29)}`));
+    await waitFor(() => expect(asked('most-consumed')).toContain(`from=${isoDay(29)}`));
   });
 
   test('248. one ingredient: total, daily average and a bar per day', async () => {
@@ -141,7 +144,7 @@ describe('Ingredients', () => {
 describe('Daily average', () => {
   test('248b. is shown with at most two decimals', async () => {
     await open('Ingredient consumption', {
-      'GET /businesses/3/reports/consumption/10': () => reply(200, { unit: 'g', totalConsumed: 15, daily: [{ date: utcDate(0), consumed: 15 }] }),
+      'GET /businesses/3/reports/consumption/10': () => reply(200, { unit: 'g', totalConsumed: 15, daily: [{ date: isoDay(0), consumed: 15 }] }),
     });
     expect(await screen.findByLabelText('Daily average: 2.14 g')).toBeOnTheScreen();
   });
@@ -151,7 +154,7 @@ describe('Stock movements', () => {
   test('249. the last 30 days: ingredient, type, who, when and the change', async () => {
     await open('Stock movements');
     expect(await screen.findByLabelText('Coffee beans, Sale, -36 g, Maya Lin, Today 00:00')).toBeOnTheScreen();
-    expect(asked('stock-movements')).toContain(`from=${utcDate(29)}&to=${utcDate(0)}`);
+    expect(asked('stock-movements')).toContain(`from=${isoDay(29)}&to=${isoDay(0)}`);
   });
 
   test('250. filtered by type', async () => {

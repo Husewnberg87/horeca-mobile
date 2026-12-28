@@ -151,12 +151,18 @@ export function useInventoryItem(itemId: number) {
   });
 }
 
-const utcDate = (date: Date) => date.toISOString().slice(0, 10);
+/** The server counts days in the café's time zone, which is taken to be the phone's. */
+const isoDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+const daysAgo = (days: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date;
+};
 
 export function useMovements(itemId: number, since: Date, type?: MovementType) {
-  const from = utcDate(since);
+  const from = isoDay(since);
   const filter = type ? `&type=${type}` : '';
-  return useList<Movement>(`movements:${itemId}:${from}:${type ?? ''}`, `/inventory/${itemId}/movements?size=100&from=${from}&to=${utcDate(new Date())}${filter}`);
+  return useList<Movement>(`movements:${itemId}:${from}:${type ?? ''}`, `/inventory/${itemId}/movements?size=100&from=${from}&to=${isoDay(new Date())}${filter}`);
 }
 
 export function useMembers(subscribed = true) {
@@ -260,16 +266,16 @@ export function useOverview() {
 }
 
 /**
- * The sales of the last `days` days of the phone, today included. The server's dates are UTC ones,
- * so the sales are fetched and cut here. It returns at most 200 at a time, so every page is read.
+ * The sales of the last `days` days of the phone, today included. They are cut here too, in case the
+ * café's time zone is not the phone's. The server returns at most 200 at a time, so every page is read.
  */
 export function useSales(days: number) {
   const id = useBusinessId();
   const start = new Date();
   start.setHours(0, 0, 0, 0);
   start.setDate(start.getDate() - (days - 1));
-  const from = utcDate(start);
-  const to = utcDate(new Date());
+  const from = isoDay(start);
+  const to = isoDay(new Date());
   return useQuery({
     queryKey: [id, 'sales', start.getTime(), to],
     queryFn: async () => {
@@ -293,10 +299,10 @@ export function useSale(saleId: number) {
   return useQuery({ queryKey: [id, 'sale', saleId], queryFn: () => api<SaleDetail>(`/businesses/${id}/sales/${saleId}`), enabled: id !== undefined });
 }
 
-/** The server's reports count in UTC days. These are the last `days` of them, newest last. */
-export const serverDays = (days: number) => Array.from({ length: days }, (_, i) => utcDate(new Date(Date.now() - (days - 1 - i) * 86_400_000)));
+/** The last `days` days of the server's reports, newest last. */
+export const serverDays = (days: number) => Array.from({ length: days }, (_, i) => isoDay(daysAgo(days - 1 - i)));
 
-const range = (days: number) => `from=${serverDays(days)[0]}&to=${utcDate(new Date())}`;
+const range = (days: number) => `from=${serverDays(days)[0]}&to=${isoDay(new Date())}`;
 
 export function useMostConsumed(days: number) {
   const dates = range(days);

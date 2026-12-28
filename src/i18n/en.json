@@ -380,5 +380,23 @@
     "more": "Show more",
     "nothingOut": "Nothing is out of stock.",
     "minimum": "minimum {{qty}}"
+  },
+  "insights": {
+    "title": "Forecast",
+    "loading": "Working out the forecast",
+    "unavailable": "The forecast is not available right now.",
+    "offline": "Forecasts need a connection.",
+    "stale": "You are offline. This forecast may be out of date.",
+    "learning": "Still learning: {{days}} days of history so far. A forecast needs at least 7.",
+    "empty": "Out of stock now",
+    "lasts": "Lasts about {{days}} days",
+    "lastsLonger": "Lasts more than {{days}} days",
+    "noUse": "No use expected in the next {{days}} days",
+    "unusual": "Unusually high use on the last full day",
+    "unusualBy": "Unusually high use on the last full day: {{percent}}% above normal",
+    "buy": "Suggested purchase: {{qty}}",
+    "buyNothing": "No purchase needed",
+    "basedOn": "Learned from {{days}} days of history",
+    "expected": "Expected use"
   }
 }
